@@ -104,6 +104,16 @@ export default function ElopementsPage() {
                   How long until you get your Las Vegas elopement video?
                 </a>
               </li>
+              <li>
+                <a className="text-ink underline decoration-gilt/60 underline-offset-4 hover:text-gilt" href="/blog/las-vegas-elopement-video-vs-photos">
+                  Do you need both a photographer and a videographer?
+                </a>
+              </li>
+              <li>
+                <a className="text-ink underline decoration-gilt/60 underline-offset-4 hover:text-gilt" href="/blog/how-to-elope-in-las-vegas-step-by-step">
+                  How to elope in Las Vegas, step by step
+                </a>
+              </li>
             </ul>
           </div>
         </section>
