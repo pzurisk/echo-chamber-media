@@ -115,6 +115,11 @@ export default function ElopementsPage() {
                 </a>
               </li>
               <li>
+                <a className="text-ink underline decoration-gilt/60 underline-offset-4 hover:text-gilt" href="/blog/las-vegas-elopement-checklist-and-timeline">
+                  Las Vegas elopement checklist and timeline
+                </a>
+              </li>
+              <li>
                 <a className="text-ink underline decoration-gilt/60 underline-offset-4 hover:text-gilt" href="/blog/how-to-elope-in-las-vegas-step-by-step">
                   How to elope in Las Vegas, step by step
                 </a>
