@@ -14,7 +14,7 @@ faq:
   - q: "Is it cheaper to book photos and video together?"
     a: "With us, photos from the same shoot add $500 to the film. The Film is $1,000 and Film + Photos is $1,500. You also skip a second booking, a second deposit, and a second person to coordinate."
   - q: "Can the same person shoot both?"
-    a: "Yes. We shoot your film and your photos in the same session, so there is one team to plan with."
+    a: "Yes. I shoot your film and your photos in the same session, so there is one person to plan with."
   - q: "Should I use the chapel's photographer?"
     a: "It can work if you only want photos. Ask what the package includes, how many edited photos you get, and whether they allow an outside videographer. Get the answers in writing."
 ---
@@ -43,11 +43,11 @@ Photos alone work if you want prints and an album and you are not going to sit d
 
 A film alone works if you want to relive the whole thing and you do not care about stills. You get the vows, the sound, and the lights, and nothing to sort through or print.
 
-## Why one team for both
+## Why one person for both
 
 An elopement is short. Our films are built on 2 hours of coverage. In a short ceremony there is not much room for two people with two sets of gear to share the same spot, and two vendors means two plans, two deposits, and two people to talk to on the day.
 
-When we shoot both, there is one plan, one session, and one point of contact. You tell us where you are getting married and where you want to walk afterwards, and we film and photograph both from the same plan.
+When I shoot both, there is one plan, one session, and one point of contact. You tell me where you are getting married and where you want to walk afterwards, and I film and photograph both from the same plan.
 
 ## What it costs with us
 

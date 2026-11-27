@@ -49,7 +49,7 @@ The whole day, in motion and in stills. This is our most popular package.
 - Photos and videos delivered together
 - Delivered within 10 days of your shoot
 
-Pick this if you want one team for both, shot in the same session.
+Pick this if you want one person for both, shot in the same session.
 
 ## Two Locations, $1,750
 

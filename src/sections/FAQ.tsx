@@ -10,7 +10,7 @@ export const FAQS = [
   },
   {
     q: "Do we need both a photographer and a videographer?",
-    a: "No. We shoot your film and your photos in the same session, so there is one team to plan with. Photos are a $500 add-on.",
+    a: "No. I shoot your film and your photos in the same session, so there is one person to plan with. Photos are a $500 add-on.",
   },
   {
     q: "How much time should we plan for?",
