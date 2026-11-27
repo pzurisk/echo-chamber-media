@@ -83,6 +83,30 @@ export default function ElopementsPage() {
         <PackagesFull />
         <Reviews />
         <FAQ />
+        <section aria-labelledby="guides-heading" className="bg-ivory px-4 pb-16 md:px-16 md:pb-[104px]">
+          <div className="mx-auto max-w-[860px]">
+            <h2 id="guides-heading" className="font-display text-3xl font-normal leading-none text-ink md:text-4xl">
+              Planning <span className="text-gilt">guides.</span>
+            </h2>
+            <ul className="mt-6 flex flex-col gap-3 font-sans text-base leading-[1.5] md:text-[17px]">
+              <li>
+                <a className="text-ink underline decoration-gilt/60 underline-offset-4 hover:text-gilt" href="/blog/las-vegas-elopement-video-packages-and-cost">
+                  Las Vegas elopement video packages and what they cost
+                </a>
+              </li>
+              <li>
+                <a className="text-ink underline decoration-gilt/60 underline-offset-4 hover:text-gilt" href="/blog/las-vegas-chapels-that-allow-outside-videographers">
+                  Can you bring your own videographer to a Las Vegas chapel?
+                </a>
+              </li>
+              <li>
+                <a className="text-ink underline decoration-gilt/60 underline-offset-4 hover:text-gilt" href="/blog/how-long-until-you-get-your-elopement-video">
+                  How long until you get your Las Vegas elopement video?
+                </a>
+              </li>
+            </ul>
+          </div>
+        </section>
         <Contact kind="elopement" />
       </main>
       <Footer />

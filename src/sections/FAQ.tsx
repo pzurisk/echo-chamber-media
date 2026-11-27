@@ -1,6 +1,22 @@
 // Plain <details> accordion, no client JS. FAQS also feeds the FAQPage JSON-LD on /elopements.
 export const FAQS = [
   {
+    q: "How much does a Las Vegas elopement video cost?",
+    a: "Our elopement films start at $1,000. The Film is $1,000, Film + Photos is $1,500, and Two Locations is $1,750. Everything is delivered within 10 days of your shoot.",
+  },
+  {
+    q: "What is included in every package?",
+    a: "Planning help, cinema camera coverage, color grading, and licensed music. The packages differ in whether you add photos and a second location.",
+  },
+  {
+    q: "Do we need both a photographer and a videographer?",
+    a: "No. We shoot your film and your photos in the same session, so there is one team to plan with. Photos are a $500 add-on.",
+  },
+  {
+    q: "How much time should we plan for?",
+    a: "The Film includes 2 hours of coverage, enough for a ceremony and a short walk or a few portraits. On Two Locations, the second nearby spot fits inside your booked time.",
+  },
+  {
     q: "Do you work with chapels?",
     a: "Yes. Book any chapel you like and we'll coordinate with them on timing and camera rules.",
   },
