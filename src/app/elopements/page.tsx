@@ -110,6 +110,11 @@ export default function ElopementsPage() {
                 </a>
               </li>
               <li>
+                <a className="text-ink underline decoration-gilt/60 underline-offset-4 hover:text-gilt" href="/blog/questions-to-ask-a-las-vegas-wedding-videographer">
+                  Questions to ask a Las Vegas wedding videographer before you book
+                </a>
+              </li>
+              <li>
                 <a className="text-ink underline decoration-gilt/60 underline-offset-4 hover:text-gilt" href="/blog/how-to-elope-in-las-vegas-step-by-step">
                   How to elope in Las Vegas, step by step
                 </a>
