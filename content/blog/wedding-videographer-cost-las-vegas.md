@@ -1,8 +1,8 @@
 ---
 title: "How Much Does a Wedding Videographer Cost in Las Vegas?"
-description: "What a Las Vegas wedding or elopement film costs, what drives the price, and what our $500, $750, and $1,000 packages include."
+description: "What a Las Vegas wedding or elopement film costs, what drives the price, and what our packages from $1,000 include."
 date: 2026-06-29
-updated: 2026-09-30
+updated: 2026-11-22
 category: "Pricing Guide"
 image: "/images/elopements/marquee-laugh.webp"
 imageAlt: "A couple laughing together under gold marquee lights in downtown Las Vegas"
@@ -10,7 +10,7 @@ keywords: "wedding videographer cost Las Vegas, Las Vegas elopement videographer
 cta: elopement
 faq:
   - q: "How much does a wedding videographer cost in Las Vegas?"
-    a: "It depends on hours, crew, editing, and deliverables. Our Las Vegas elopement and small wedding films start at $500 for The Chapel, $750 for Downtown, and $1,000 for Desert & Lights. Full-day coverage of a large wedding with a multi-person crew costs more."
+    a: "It depends on hours, crew, editing, and deliverables. Our Las Vegas elopement and small wedding films start at $1,000 for The Film. Film + Photos is $1,500 and Two Locations is $1,750. Full-day coverage of a large wedding with a multi-person crew costs more."
   - q: "Why is wedding videography priced the way it is?"
     a: "Price follows four things: how many hours the team is on site, how many people and how much gear are involved, how much editing the final film takes, and what you actually receive. A color graded film with clean audio and licensed music takes far more time than a quick edit from one camera."
   - q: "Is the cheapest wedding videographer a good idea?"
@@ -23,9 +23,9 @@ Videography quotes are all over the map. One company says $1,000, another says $
 
 ## The short answer
 
-The price depends on what you need filmed, not just that it is a wedding. A full-day wedding with a multi-person crew costs a lot more than a Las Vegas elopement, because the crew is working for ten hours instead of one to four.
+The price depends on what you need filmed, not just that it is a wedding. A full-day wedding with a multi-person crew costs a lot more than a Las Vegas elopement, because the crew is working for ten hours instead of two.
 
-That is why our elopement and small wedding films start at **$500**. Coverage is shorter, the day is simpler, and you still get a cinematic film.
+That is why our elopement and small wedding films start at **$1,000**. Coverage is shorter, the day is simpler, and you still get a cinematic film.
 
 ## What you are actually paying for
 
@@ -38,11 +38,13 @@ Four things drive the number.
 
 ## Our three Las Vegas packages
 
-Every package includes planning help, cinema camera coverage, a color graded film, and licensed music.
+Every package includes planning help, cinema camera coverage, color grading, and licensed music. Everything is delivered within 10 days of your shoot.
 
-- **The Chapel, $500.** 1 hour of coverage, a 2 to 3 minute film, delivered in 2 weeks, with rush delivery available on request.
-- **Downtown, $750.** 2 hours of coverage with a Fremont Street walk, a 3 to 4 minute film plus a 30 second teaser, delivered in 2 weeks, with rush delivery available on request.
-- **Desert & Lights, $1,000.** 4 hours of coverage with drive time included, a 4 to 5 minute film plus a teaser, drone shots where allowed, delivered in 2 weeks, with rush delivery available on request.
+- **The Film, $1,000.** 2 hours of coverage, finished videos up to 1 minute 30 seconds each, help picking your location and timing, and one round of revisions.
+- **Film + Photos, $1,500.** Everything in The Film, plus edited photos from the same shoot, delivered together.
+- **Two Locations, $1,750.** Everything in Film + Photos, plus a second nearby location inside your booked time.
+
+A $500 deposit holds your date. The balance is due right after the shoot.
 
 See every detail on the [elopements page](/elopements#packages).
 
@@ -62,7 +64,7 @@ We are happy to answer every one. You can watch a full example, the Luciano and 
 
 ## Common questions
 
-**How much does a wedding videographer cost in Las Vegas?** It depends on hours, crew, editing, and deliverables. Our elopement and small wedding films start at $500 for The Chapel, $750 for Downtown, and $1,000 for Desert & Lights. Full-day coverage of a large wedding with a multi-person crew costs more.
+**How much does a wedding videographer cost in Las Vegas?** It depends on hours, crew, editing, and deliverables. Our Las Vegas elopement and small wedding films start at $1,000 for The Film. Film + Photos is $1,500 and Two Locations is $1,750. Full-day coverage of a large wedding with a multi-person crew costs more.
 
 **Why is wedding videography priced the way it is?** Price follows four things: how many hours the team is on site, how many people and how much gear are involved, how much editing the final film takes, and what you actually receive. A color graded film with clean audio and licensed music takes far more time than a quick edit from one camera.
 

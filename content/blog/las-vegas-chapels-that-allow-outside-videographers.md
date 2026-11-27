@@ -2,6 +2,7 @@
 title: "Can You Bring Your Own Videographer to a Las Vegas Chapel?"
 description: "How to find out if your Las Vegas wedding chapel allows an outside videographer, what to ask before you book, and what to send them."
 date: 2026-09-30
+updated: 2026-11-22
 category: "Elopement Guide"
 image: "/images/elopements/hand-hold.webp"
 imageAlt: "A couple holding hands during their Las Vegas elopement"
@@ -16,7 +17,7 @@ faq:
   - q: "What should I ask a chapel about outside videographers?"
     a: "Ask if outside videographers are allowed, if there is a fee, how long your ceremony slot is, where the videographer can stand, and if they can get clean audio from the officiant microphone."
   - q: "How much does an elopement videographer cost in Las Vegas?"
-    a: "Our Las Vegas elopement films start at $500 for The Chapel, $750 for Downtown, and $1,000 for Desert & Lights."
+    a: "Our Las Vegas elopement films start at $1,000 for The Film. Film + Photos is $1,500 and Two Locations is $1,750."
 ---
 
 It depends on the chapel. Some let an outside videographer film the ceremony, some only let them shoot outside, and some do not allow them at all. Here is how to find out before you pay a deposit, and what to ask so the day goes smoothly.
@@ -70,9 +71,9 @@ Keep the reply. If something changes on the day, you have it in writing.
 
 ## A chapel film from us
 
-Our **Chapel package is $500**. You get one hour of coverage, the ceremony plus one nearby spot, a 2 to 3 minute film, full ceremony audio, and delivery in 2 weeks (ask about rush delivery). Every package includes planning help, cinema camera coverage, a color graded film, and licensed music.
+**The Film is $1,000.** You get 2 hours of coverage, finished videos up to 1 minute 30 seconds each, one round of revisions, and delivery within 10 days of your shoot. Every package includes planning help, cinema camera coverage, color grading, and licensed music.
 
-Want more than the chapel? Our **Downtown package is $750** and adds a Fremont Street walk. Our **Desert & Lights package is $1,000** and adds a desert location and a longer film. You can see all three and the films we have made on the [elopements page](/elopements).
+Want photos too? **Film + Photos is $1,500.** Want more than the chapel? **Two Locations is $1,750** and adds a second nearby location. You can see all three and the films we have made on the [elopements page](/elopements).
 
 ## What happened when we tried
 

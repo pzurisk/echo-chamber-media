@@ -1,7 +1,8 @@
 ---
 title: "Las Vegas Elopement Video Packages and What They Cost"
-description: "Las Vegas elopement films cost $500 to $1,000. See what each of our three packages includes and how to pick the right one for your day."
+description: "Las Vegas elopement films start at $1,000, delivered within 10 days. See what each of our three packages includes and how to pick the right one."
 date: 2026-10-06
+updated: 2026-11-22
 category: "Pricing Guide"
 image: "/images/elopements/marquee-laugh.webp"
 imageAlt: "A couple laughing together under gold marquee lights in downtown Las Vegas"
@@ -10,73 +11,83 @@ cta: elopement
 draft: false
 faq:
   - q: "How much does an elopement video cost in Las Vegas?"
-    a: "Our Las Vegas elopement films cost $500 to $1,000. The Chapel is $500 for 1 hour of coverage. Downtown is $750 for 2 hours. Desert & Lights is $1,000 for 4 hours."
+    a: "Our Las Vegas elopement films start at $1,000. The Film is $1,000 for 2 hours of coverage. Film + Photos is $1,500 and adds edited photos from the same shoot. Two Locations is $1,750 and adds a second nearby location."
   - q: "What is included in every elopement package?"
-    a: "Every package includes planning help, cinema camera coverage, a color graded film, and licensed music. The packages differ in coverage time, locations, and film length."
+    a: "Every package includes planning help, cinema camera coverage, color grading, and licensed music. The packages differ in whether you add photos and a second location."
   - q: "How long until I get my elopement film?"
-    a: "Standard delivery is 2 weeks. Ask about rush delivery if you need it sooner."
+    a: "Your finished videos and photos arrive within 10 days of the shoot."
   - q: "How do I choose the right elopement package?"
-    a: "Think about how many places you want in your film. One place is The Chapel. A ceremony and a walk is Downtown. A ceremony, the desert, and the city is Desert & Lights."
+    a: "Start with The Film. Add photos if you want stills from the same shoot. Add a second nearby location if you want two looks in one session."
 ---
 
-Our Las Vegas elopement films cost $500 to $1,000. The Chapel is $500 for 1 hour. Downtown is $750 for 2 hours. Desert & Lights is $1,000 for 4 hours. Every film is delivered in 2 weeks.
+Our Las Vegas elopement films start at $1,000. The Film is $1,000. Film + Photos is $1,500. Two Locations is $1,750. Everything is delivered within 10 days of your shoot.
 
 Here is what you get in each package and how to choose.
 
 ## What every package includes
 
-Every package includes planning help, cinema camera coverage, a color graded film, and licensed music. The difference between them is how much time we spend with you, how many places we film, and how long the finished film runs.
+Every package includes planning help, cinema camera coverage, color grading, and licensed music. The difference between them is whether you add photos and a second location.
 
-## The Chapel, $500
+## The Film, $1,000
 
-Short, sweet, and done right.
-
-- 1 hour of coverage
-- Ceremony plus one nearby spot
-- A 2 to 3 minute film
-- Full ceremony audio
-- Delivered in 2 weeks, ask about rush delivery
-
-Pick this if you want your ceremony captured beautifully and you do not need a long day.
-
-## Downtown, $750
-
-Say your vows, then walk the lights. This is the package behind our Luciano and Muriel film.
+Your day, shot like a movie.
 
 - 2 hours of coverage
-- Ceremony plus a Fremont Street walk
-- A 3 to 4 minute film plus a 30 second teaser
-- Full ceremony audio
-- Delivered in 2 weeks, ask about rush delivery
+- Finished videos, each up to 1 minute 30 seconds
+- Help picking your location and timing
+- One round of revisions included
+- Delivered within 10 days of your shoot
 
-Pick this if you want the ceremony and the neon, with a short teaser you can share right away.
+Pick this if you want your day on film and you do not need photos from us.
 
-## Desert & Lights, $1,000
+## Film + Photos, $1,500
 
-Red rock at golden hour, city lights after dark.
+The whole day, in motion and in stills. This is our most popular package.
 
-- 4 hours of coverage, drive time included
-- A desert location plus downtown or the Strip
-- A 4 to 5 minute film plus a 30 second teaser
-- Drone shots where allowed
-- Delivered in 2 weeks, ask about rush delivery
+- Everything in The Film
+- Edited photos from the same shoot
+- Photos and videos delivered together
+- Delivered within 10 days of your shoot
 
-Pick this if you want the full Las Vegas story, from the landscape to the lights.
+Pick this if you want one team for both, shot in the same session.
+
+## Two Locations, $1,750
+
+Two looks in one session.
+
+- Everything in Film + Photos
+- A second nearby location in the same booking
+- Both locations fit inside your booked time
+- Delivered within 10 days of your shoot
+
+Pick this if you want two different backdrops, such as your ceremony spot and one more place nearby.
+
+## Add-ons
+
+- **Photos from the same shoot, +$500.** Added to The Film.
+- **Second nearby location, +$250.** Fits inside your booked time.
+- **Extra time, $100 per hour.** If you want us to stay past your end time, when we are free.
+- **Longer video, quoted first.** You see the price before any editing starts.
+- **Extra revision round, $100.** One round is included.
 
 ## What changes the price
 
-- **Coverage time.** More hours means more footage to shoot and edit.
-- **Number of places.** Each new location adds travel and setup. The Chapel is one spot, Downtown is two, and Desert & Lights is a desert location plus the city.
-- **Film length.** A longer film takes longer to cut, color grade, and mix.
-- **Delivery speed.** Standard is 2 weeks. Ask about rush delivery if you need it sooner.
+- **Photos.** Adding edited photos from the same shoot adds $500.
+- **Number of places.** A second nearby location adds $250.
+- **Coverage time.** Staying past your end time is $100 per hour.
+- **Film length.** A longer video takes longer to cut, color grade, and mix, so we quote it first.
+
+## How booking works
+
+A $500 deposit holds your date. The balance is due right after the shoot.
 
 ## Why an elopement film costs less than a full wedding video
 
-A full wedding video covers a whole day: prep, ceremony, reception, speeches, and dancing. That means long hours and a long edit. An elopement is smaller. Fewer people, one to three places, a shorter timeline, and a shorter film. We break down the bigger picture in our guide to [what a Las Vegas wedding videographer costs](/blog/wedding-videographer-cost-las-vegas).
+A full wedding video covers a whole day: prep, ceremony, reception, speeches, and dancing. That means long hours and a long edit. An elopement is smaller. Fewer people, one or two places, a shorter timeline, and a shorter film. We break down the bigger picture in our guide to [what a Las Vegas wedding videographer costs](/blog/wedding-videographer-cost-las-vegas).
 
 ## How to choose
 
-Think about how many places you want in your film. One place is The Chapel. A ceremony and a walk is Downtown. A ceremony, the desert, and the city is Desert & Lights.
+Start with The Film. Add photos if you want stills from the same shoot. Add a second nearby location if you want two looks in one session.
 
 Not sure yet? That is fine. Choose "Not sure yet" on the form and we will talk it through on a free 20 minute call.
 

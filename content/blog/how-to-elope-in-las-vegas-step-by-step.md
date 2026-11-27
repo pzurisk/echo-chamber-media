@@ -32,13 +32,13 @@ You do not need a chapel. Bring an officiant and your license and we will help y
 
 ## 4. Decide how much of the day you want on film
 
-Most elopements are short, so you do not need all day. A one hour chapel visit is a full story. Two hours lets you add a walk downtown. Four hours gives you room for the desert and the city.
+Most elopements are short, so you do not need all day. Our films are built on 2 hours of coverage. You can add photos from the same shoot, and a second nearby location.
 
-Our three packages follow that shape: [The Chapel at $500, Downtown at $750, and Desert & Lights at $1,000](/elopements#packages).
+Our three packages follow that shape: [The Film at $1,000, Film + Photos at $1,500, and Two Locations at $1,750](/elopements#packages).
 
 ## 5. Book your filmmaker early
 
-Once you know your date and your spot, book the film. We plan with you, shoot on cinema cameras, color grade the film, and set it to licensed music. You get your film in 2 weeks, and you can ask about rush delivery.
+Once you know your date and your spot, book the film. We plan with you, shoot on cinema cameras, color grade the film, and set it to licensed music. You get your film within 10 days of the shoot.
 
 ## 6. Enjoy the day
 
