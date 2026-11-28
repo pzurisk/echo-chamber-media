@@ -150,7 +150,14 @@ export default function InterviewsPodcastsPage() {
 
         {/* Related */}
         <section className="py-16 px-6 bg-brand-charcoal">
-          <div className="max-w-5xl mx-auto grid md:grid-cols-2 gap-6">
+          <div className="max-w-5xl mx-auto grid md:grid-cols-3 gap-6">
+            <Link
+              href="/corporate-video-production-las-vegas"
+              className="block bg-brand-black p-6 rounded-lg border border-brand-gold border-opacity-30 hover:border-opacity-80 transition-all"
+            >
+              <h3 className="font-heading text-xl font-black text-brand-gold mb-2 tracking-editorial">Corporate Video</h3>
+              <p className="text-brand-gray text-sm">Interviews, brand videos, training, and events for Las Vegas businesses.</p>
+            </Link>
             <Link
               href="/music-videos"
               className="block bg-brand-black p-6 rounded-lg border border-brand-gold border-opacity-30 hover:border-opacity-80 transition-all"

@@ -16,6 +16,7 @@ export default function Footer() {
           <div className="flex flex-col gap-2.5">
             <Link href="/elopements" className={link}>Weddings & Elopements</Link>
             <Link href="/music-videos" className={link}>Music Videos</Link>
+            <Link href="/corporate-video-production-las-vegas" className={link}>Corporate Video</Link>
             <Link href="/blog" className={link}>Blog</Link>
           </div>
           <div className="flex flex-col gap-2.5">

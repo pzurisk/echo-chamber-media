@@ -6,7 +6,7 @@ import { SITE } from "@/lib/site";
 
 // One inquiry form for both pages. "elopement" is the light bridal style, "music" is the After dark style.
 // Posts to FormSubmit, which must be activated once for SITE.email before mail is delivered.
-type Kind = "elopement" | "music";
+type Kind = "elopement" | "music" | "corporate";
 
 const COPY = {
   elopement: {
@@ -32,6 +32,18 @@ const COPY = {
     messagePlaceholder: "A few sentences is plenty. The vibe, the song, any locations or ideas you already have.",
     button: "Send it over",
     subject: "New music video inquiry",
+  },
+  corporate: {
+    id: "contact",
+    script: "Start your project",
+    heading: "Tell me about your video.",
+    sub: "Tell me what it is for. I reply within 24 hours, usually faster.",
+    nameLabel: "Your name and company",
+    namePlaceholder: "Your name and company",
+    dateLabel: "Deadline (if you have one)",
+    messagePlaceholder: "What is the video for? How many videos, where will it be shot, and how many people will be on camera?",
+    button: "Send it over",
+    subject: "New corporate video inquiry",
   },
 } as const;
 
@@ -78,6 +90,8 @@ export default function Contact({ kind }: { kind: Kind }) {
           Phone: form.phone,
           ...(kind === "elopement"
             ? { "Wedding Date": form.date, Package: form.package }
+            : kind === "corporate"
+            ? { Deadline: form.date }
             : { "Release Date": form.date, "Song Link": form.songLink }),
           message: form.message,
         }),
@@ -94,9 +108,9 @@ export default function Contact({ kind }: { kind: Kind }) {
   // If FormSubmit is down, this lets the visitor send the same details from their own email app.
   const mailLines: string[] = [`Name: ${form.name}`, `Email: ${form.email}`];
   if (form.phone) mailLines.push(`Phone: ${form.phone}`);
-  if (form.date) mailLines.push(`${kind === "elopement" ? "Wedding date" : "Release date"}: ${form.date}`);
+  if (form.date) mailLines.push(`${kind === "elopement" ? "Wedding date" : kind === "corporate" ? "Deadline" : "Release date"}: ${form.date}`);
   if (kind === "elopement") mailLines.push(`Package: ${form.package}`);
-  else if (form.songLink) mailLines.push(`Song: ${form.songLink}`);
+  else if (kind === "music" && form.songLink) mailLines.push(`Song: ${form.songLink}`);
   mailLines.push("", form.message);
   const mailBody = mailLines.join("\n");
   const mailHref = `mailto:${SITE.email}?subject=${encodeURIComponent(`${c.subject} from ${form.name}`)}&body=${encodeURIComponent(mailBody)}`;
@@ -212,12 +226,12 @@ export default function Contact({ kind }: { kind: Kind }) {
                     ))}
                   </select>
                 </div>
-              ) : (
+              ) : kind === "music" ? (
                 <div className="mt-5">
                   <label className={label} htmlFor="music-song">Link to the song (optional)</label>
                   <input id="music-song" name="songLink" type="url" inputMode="url" value={form.songLink} onChange={onChange} placeholder="Spotify, SoundCloud, YouTube" className={input} />
                 </div>
-              )}
+              ) : null}
 
               <div className="mt-5">
                 <label className={label} htmlFor={`${kind}-message`}>{kind === "elopement" ? "Message (optional)" : "Message"}</label>
