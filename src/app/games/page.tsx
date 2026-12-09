@@ -6,6 +6,7 @@ import styles from "./games.module.css";
 import arcade from "./arcade.module.css";
 import RetroTV from "./RetroTV";
 import PixelScroll from "./PixelScroll";
+import TapScene from "./TapScene";
 
 // Hidden page. Not linked from anywhere, not in sitemap.ts, and noindex below.
 // Do not add it to the nav, footer, homepage or sitemap without Billy saying so.
@@ -52,7 +53,7 @@ const FOUNDER_STORY = "He made the first one for his wife, a golf game with thei
 
 // Screens from games Billy has built or is building. Real captures, cropped to the game window.
 const SHOTS = [
-  { src: "/games/shots/golf-tee.png", name: "GOLF", note: "The first custom game. Tee shots, putts and a dog on the course.", alt: "Golf game tee shot screen" },
+  { src: "/games/shots/golf-tee.png", name: "GOLF", note: "The first custom game. Billy tees off over the Vegas skyline with the dog beside him.", alt: "Golf game tee shot screen" },
   { src: "/games/shots/loc-clinic.png", name: "LEGEND OF CHAD", note: "A top-down adventure starring a dog named Chad. In the works.", alt: "Legend of Chad overworld with a vet clinic" },
   { src: "/games/shots/loc-found.png", name: "LEGEND OF CHAD", note: "Dungeons, items and a tiny hero with four legs.", alt: "Legend of Chad dungeon room" },
   { src: "/games/shots/sbn-kitchen.png", name: "SUPER BOX NASTI", note: "A side-scrolling platformer with its own look. In the works.", alt: "Super Box Nasti kitchen level" },
@@ -109,6 +110,9 @@ export default function GamesPage() {
 
         {/* PHOTO TO PIXEL ART, DRIVEN BY SCROLL */}
         <PixelScroll />
+
+        {/* TAP THE PHOTO: power up, people step out, pixel art, tee off */}
+        <TapScene />
 
         {/* OTHER GAMES */}
         <section id="more-games" className={arcade.gallery} aria-label="Other games Billy has built">
