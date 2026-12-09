@@ -5,7 +5,6 @@ import GamesForm from "./GamesForm";
 import styles from "./games.module.css";
 import arcade from "./arcade.module.css";
 import RetroTV from "./RetroTV";
-import PixelScroll from "./PixelScroll";
 import TapScene from "./TapScene";
 
 // Hidden page. Not linked from anywhere, not in sitemap.ts, and noindex below.
@@ -107,9 +106,6 @@ export default function GamesPage() {
           <RetroTV src={demoSrc} poster="/games/golf-demo-poster.png" />
           <div className={arcade.tvCaption}>NOW PLAYING: THE GOLF GAME</div>
         </section>
-
-        {/* PHOTO TO PIXEL ART, DRIVEN BY SCROLL */}
-        <PixelScroll />
 
         {/* TAP THE PHOTO: power up, people step out, pixel art, tee off */}
         <TapScene />
