@@ -44,6 +44,7 @@ export default function RetroTV({ src, poster }: Props) {
     if (!v) return;
     const next = !sound;
     v.muted = !next;
+    v.volume = 1;
     if (next) {
       v.currentTime = 0;
       const p = v.play();
