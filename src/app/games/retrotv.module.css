@@ -1,66 +1,39 @@
 .set {
   position: relative;
-  width: 100%;
-  max-width: 640px;
+  width: min(820px, 94vw);
   margin: 0 auto;
-  padding-top: 54px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
 }
 
-/* antenna */
-.antenna {
-  position: absolute;
-  top: 0;
-  left: 50%;
-  width: 120px;
-  height: 64px;
-  transform: translateX(-50%);
-  z-index: 0;
-}
-.rabbitL,
-.rabbitR {
-  position: absolute;
-  bottom: 0;
-  left: 50%;
-  width: 4px;
-  height: 62px;
-  background: #b9b9c8;
-  transform-origin: bottom center;
-  border-radius: 2px;
-}
-.rabbitL {
-  transform: translateX(-50%) rotate(-28deg);
-}
-.rabbitR {
-  transform: translateX(-50%) rotate(28deg);
-}
-
-.cabinet {
+.stage {
   position: relative;
-  z-index: 1;
-  display: grid;
-  grid-template-columns: 1fr 86px;
-  gap: 14px;
-  padding: 18px;
-  background: linear-gradient(160deg, #6b4a2f 0%, #4a3220 55%, #35241a 100%);
-  border-radius: 26px;
-  border: 4px solid #1b120c;
-  box-shadow: 0 0 0 4px #000, 0 24px 60px rgba(0, 0, 0, 0.6), 0 0 60px rgba(77, 225, 255, 0.18);
+  width: 100%;
+  aspect-ratio: 1000 / 813;
+  filter: drop-shadow(0 24px 40px rgba(0, 0, 0, 0.65)) drop-shadow(0 0 60px rgba(255, 90, 200, 0.18));
 }
 
-.bezel {
-  background: #0c0c10;
-  border-radius: 22px;
-  padding: 14px;
-  box-shadow: inset 0 0 0 3px #000, inset 0 6px 18px rgba(0, 0, 0, 0.8);
-}
-
-.glass {
-  position: relative;
-  aspect-ratio: 10 / 7;
+/* The video sits behind the TV art. The art has a see-through hole where the glass is. */
+.screen {
+  position: absolute;
+  left: 7.4%;
+  top: 21.8%;
+  width: 66.8%;
+  height: 63.8%;
   overflow: hidden;
-  border-radius: 9% / 12%;
-  background: #000;
-  box-shadow: inset 0 0 40px rgba(0, 0, 0, 0.85);
+  background: #02030a;
+  z-index: 1;
+}
+
+.frame {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 2;
+  pointer-events: none;
+  user-select: none;
 }
 
 .video {
@@ -69,167 +42,84 @@
   width: 100%;
   height: 100%;
   object-fit: cover;
-  display: block;
-  background: #000;
-}
-
-.tape {
-  position: absolute;
-  inset: 0;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-family: var(--font-pixel), monospace;
-  font-size: 12px;
-  color: #ffd24a;
 }
 
 .scan {
   position: absolute;
   inset: 0;
-  pointer-events: none;
-  background: repeating-linear-gradient(0deg, rgba(0, 0, 0, 0.18) 0 1px, transparent 1px 3px);
+  z-index: 2;
+  background: repeating-linear-gradient(to bottom, rgba(0, 0, 0, 0) 0, rgba(0, 0, 0, 0) 2px, rgba(0, 0, 0, 0.18) 3px);
   mix-blend-mode: multiply;
+  pointer-events: none;
 }
 
 .shine {
   position: absolute;
   inset: 0;
+  z-index: 3;
+  background: radial-gradient(120% 90% at 20% 0%, rgba(255, 255, 255, 0.16), rgba(255, 255, 255, 0) 45%),
+    radial-gradient(100% 100% at 50% 50%, rgba(0, 0, 0, 0) 55%, rgba(0, 0, 0, 0.45) 100%);
   pointer-events: none;
-  background: radial-gradient(120% 90% at 30% 10%, rgba(255, 255, 255, 0.16), transparent 45%),
-    radial-gradient(100% 100% at 50% 50%, transparent 60%, rgba(0, 0, 0, 0.55));
 }
 
 .powerOff {
-  filter: brightness(0.15);
+  filter: brightness(0.2);
 }
+
 .powerOn {
-  animation: crtOn 700ms ease-out both;
+  animation: crtOn 0.7s ease-out both;
 }
+
 @keyframes crtOn {
   0% {
-    transform: scale(1, 0.005);
     filter: brightness(3);
+    clip-path: inset(49% 0 49% 0);
   }
-  45% {
-    transform: scale(1, 0.05);
-    filter: brightness(2.4);
+  35% {
+    filter: brightness(2);
+    clip-path: inset(49% 0 49% 0);
   }
   100% {
-    transform: scale(1, 1);
     filter: brightness(1);
+    clip-path: inset(0 0 0 0);
   }
 }
 
-/* side panel */
-.side {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 14px;
-  padding: 10px 0;
-}
-.dial {
-  position: relative;
-  width: 58px;
-  height: 58px;
-  border-radius: 50%;
-  background: radial-gradient(circle at 35% 30%, #d8d8e2, #77778a 70%);
-  border: 3px solid #1b120c;
-  box-shadow: 0 3px 0 #000;
-}
-.dialTwo {
-  width: 46px;
-  height: 46px;
-}
-.tick {
+.tape {
   position: absolute;
-  top: 5px;
-  left: 50%;
-  width: 4px;
-  height: 14px;
-  background: #1b120c;
-  transform: translateX(-50%);
-  border-radius: 2px;
-}
-.dialTwo .tick {
-  transform: translateX(-50%) rotate(40deg);
-  transform-origin: 50% 18px;
-}
-.grille {
-  flex: 1;
-  width: 100%;
-  display: flex;
-  flex-direction: column;
-  justify-content: space-evenly;
-  min-height: 70px;
-}
-.grille i {
-  display: block;
-  height: 5px;
-  background: #1b120c;
-  border-radius: 3px;
-}
-.led {
-  width: 10px;
-  height: 10px;
-  border-radius: 50%;
-  background: #4a1a1a;
-}
-.ledOn {
-  background: #ff4d6d;
-  box-shadow: 0 0 10px #ff4d6d;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  background: #0b0b24;
 }
 
-.feet {
-  display: flex;
-  justify-content: space-between;
-  padding: 0 44px;
-}
-.feet span {
-  width: 54px;
-  height: 14px;
-  background: #1b120c;
-  border-radius: 0 0 8px 8px;
+.tapeTitle {
+  font-family: var(--font-pixel, monospace);
+  color: #6ef;
+  font-size: clamp(0.7rem, 2vw, 1rem);
+  letter-spacing: 0.12em;
 }
 
 .sound {
-  display: block;
-  margin: 20px auto 0;
-  font-family: var(--font-pixel), monospace;
-  font-size: 11px;
-  letter-spacing: 1px;
-  color: #0b0b1e;
-  background: #ffd24a;
-  border: 3px solid #000;
-  box-shadow: 0 4px 0 #8a6d12;
-  padding: 10px 16px;
+  margin-top: 1.1rem;
+  font-family: var(--font-pixel, monospace);
+  font-size: 0.8rem;
+  letter-spacing: 0.1em;
+  padding: 0.6rem 1rem;
+  background: #ffc933;
+  color: #1a1030;
+  border: 0;
+  border-bottom: 4px solid #b8860b;
   cursor: pointer;
 }
-.sound:active {
-  transform: translateY(3px);
-  box-shadow: 0 1px 0 #8a6d12;
+
+.sound:hover {
+  background: #ffd95c;
 }
 
-@media (max-width: 560px) {
-  .cabinet {
-    grid-template-columns: 1fr 56px;
-    gap: 8px;
-    padding: 10px;
-    border-radius: 18px;
-  }
-  .bezel {
-    padding: 8px;
-    border-radius: 14px;
-  }
-  .dial {
-    width: 38px;
-    height: 38px;
-  }
-  .dialTwo {
-    width: 30px;
-    height: 30px;
-  }
+.sound:focus-visible {
+  outline: 3px solid #6ef;
+  outline-offset: 3px;
 }
 
 @media (prefers-reduced-motion: reduce) {

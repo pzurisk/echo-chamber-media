@@ -57,7 +57,7 @@ const SHOTS = [
   { src: "/games/shots/loc-found.png", name: "LEGEND OF CHAD", note: "Dungeons, items and a tiny hero with four legs.", alt: "Legend of Chad dungeon room" },
   { src: "/games/shots/sbn-kitchen.png", name: "SUPER BOX NASTI", note: "A side-scrolling platformer with its own look. In the works.", alt: "Super Box Nasti kitchen level" },
   { src: "/games/shots/sbn-pool.png", name: "SUPER BOX NASTI", note: "Pool levels, hazards and a lot of attitude.", alt: "Super Box Nasti underwater pool level" },
-  { src: "/games/shots/oil-play.png", name: "OIL SPILL", note: "A match puzzle, first made for iPhone.", alt: "Oil Spill puzzle board", cover: true },
+  { src: "/games/shots/oil-play.png", name: "OIL SPILL", note: "A match puzzle, first made for iPhone.", alt: "Oil Spill puzzle board" },
 ];
 
 const PRICE = "$399";
@@ -120,7 +120,7 @@ export default function GamesPage() {
             {SHOTS.map((s) => (
               <figure className={arcade.shot} key={s.src}>
                 {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img className={`${arcade.shotImg} ${s.cover ? arcade.shotTall : ""}`} src={s.src} alt={s.alt} loading="lazy" />
+                <img className={arcade.shotImg} src={s.src} alt={s.alt} loading="lazy" />
                 <figcaption className={arcade.shotCap}>
                   <p className={arcade.shotName}>{s.name}</p>
                   <p className={arcade.shotNote}>{s.note}</p>

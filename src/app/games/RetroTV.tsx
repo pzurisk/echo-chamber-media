@@ -8,7 +8,7 @@ type Props = {
   poster?: string;
 };
 
-// A chunky retro TV. The ad plays on the screen once the TV scrolls into view.
+// A retro wood-panel TV. The ad plays on the screen once the TV scrolls into view.
 export default function RetroTV({ src, poster }: Props) {
   const wrapRef = useRef<HTMLDivElement>(null);
   const videoRef = useRef<HTMLVideoElement>(null);
@@ -54,55 +54,30 @@ export default function RetroTV({ src, poster }: Props) {
 
   return (
     <div className={styles.set} ref={wrapRef}>
-      <div className={styles.antenna} aria-hidden="true">
-        <span className={styles.rabbitL} />
-        <span className={styles.rabbitR} />
-      </div>
-      <div className={styles.cabinet}>
-        <div className={styles.bezel}>
-          <div className={`${styles.glass} ${on ? styles.powerOn : styles.powerOff}`}>
-            {src ? (
-              <video
-                ref={videoRef}
-                className={styles.video}
-                src={src}
-                poster={poster}
-                muted
-                loop
-                playsInline
-                preload="metadata"
-                aria-label="Golf game demo ad"
-              />
-            ) : (
-              <div className={styles.tape} role="img" aria-label="Demo tape loading">
-                <span className={styles.tapeTitle}>DEMO TAPE LOADING</span>
-              </div>
-            )}
-            <div className={styles.scan} aria-hidden="true" />
-            <div className={styles.shine} aria-hidden="true" />
-          </div>
+      <div className={styles.stage}>
+        <div className={`${styles.screen} ${on ? styles.powerOn : styles.powerOff}`}>
+          {src ? (
+            <video
+              ref={videoRef}
+              className={styles.video}
+              src={src}
+              poster={poster}
+              muted
+              loop
+              playsInline
+              preload="metadata"
+              aria-label="Golf game demo ad"
+            />
+          ) : (
+            <div className={styles.tape} role="img" aria-label="Demo tape loading">
+              <span className={styles.tapeTitle}>DEMO TAPE LOADING</span>
+            </div>
+          )}
+          <div className={styles.scan} aria-hidden="true" />
+          <div className={styles.shine} aria-hidden="true" />
         </div>
-        <div className={styles.side} aria-hidden="true">
-          <div className={styles.dial}>
-            <span className={styles.tick} />
-          </div>
-          <div className={`${styles.dial} ${styles.dialTwo}`}>
-            <span className={styles.tick} />
-          </div>
-          <div className={styles.grille}>
-            <i />
-            <i />
-            <i />
-            <i />
-            <i />
-            <i />
-          </div>
-          <span className={`${styles.led} ${on ? styles.ledOn : ""}`} />
-        </div>
-      </div>
-      <div className={styles.feet} aria-hidden="true">
-        <span />
-        <span />
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img className={styles.frame} src="/games/tv-frame.png" alt="" aria-hidden="true" width={1000} height={813} />
       </div>
       {src ? (
         <button type="button" className={styles.sound} onClick={toggleSound} aria-pressed={sound}>
