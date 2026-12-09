@@ -110,6 +110,23 @@ export default function GamesPage() {
         {/* TAP THE PHOTO: power up, people step out, pixel art, tee off */}
         <TapScene />
 
+        {/* PLAY A ROUND: opens the web demo in a new tab */}
+        <section className={arcade.playSection} aria-label="Play a round of the golf game">
+          <div className={arcade.gHead}>
+            <h2 className={arcade.gTitle}>PLAY A ROUND</h2>
+            <p className={arcade.gSub}>Three holes of the golf game, right in your browser. Phone or computer.</p>
+          </div>
+          <a
+            className={styles.btn}
+            href="https://pzurisk.github.io/ecm-play/golf/"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            PLAY GOLF NOW
+          </a>
+          <p className={arcade.playNote}>Opens in a new tab. First load is about 40 MB, so Wi-Fi is best.</p>
+        </section>
+
         {/* OTHER GAMES */}
         <section id="more-games" className={arcade.gallery} aria-label="Other games Billy has built">
           <div className={arcade.gHead}>
