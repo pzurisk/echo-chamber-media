@@ -196,6 +196,7 @@
 }
 .screenFill {
   padding: 0;
+  aspect-ratio: 10 / 7; /* matches the demo video, so no black bars */
 }
 .media {
   width: 100%;

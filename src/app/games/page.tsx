@@ -41,7 +41,7 @@ export const metadata: Metadata = {
 //   { kind: "mp4", src: "/games/golf-demo.mp4" }   (put the file in public/games/, keep it under about 15 MB)
 //   { kind: "youtube", id: "VIDEO_ID" }            (unlisted YouTube video, youtube-nocookie.com is already in the CSP)
 type DemoClip = { kind: "mp4"; src: string } | { kind: "youtube"; id: string } | null;
-const GOLF_DEMO = null as DemoClip;
+const GOLF_DEMO = { kind: "mp4", src: "/games/golf-demo.mp4" } as DemoClip;
 
 // BILLY TO CONFIRM: this line is carried over from the design mockup. Remove or edit if it is not accurate.
 const FOUNDER_STORY = "He made the first one for his wife, a golf game with their dogs in it.";
@@ -55,6 +55,7 @@ function Demo() {
       <video
         className={styles.media}
         src={GOLF_DEMO.src}
+        poster="/games/golf-demo-poster.png"
         controls
         playsInline
         preload="metadata"
