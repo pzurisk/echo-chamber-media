@@ -3,6 +3,9 @@ import { Press_Start_2P, VT323 } from "next/font/google";
 import { SITE } from "@/lib/site";
 import GamesForm from "./GamesForm";
 import styles from "./games.module.css";
+import arcade from "./arcade.module.css";
+import RetroTV from "./RetroTV";
+import PixelScroll from "./PixelScroll";
 
 // Hidden page. Not linked from anywhere, not in sitemap.ts, and noindex below.
 // Do not add it to the nav, footer, homepage or sitemap without Billy saying so.
@@ -46,48 +49,22 @@ const GOLF_DEMO = { kind: "mp4", src: "/games/golf-demo.mp4" } as DemoClip;
 // BILLY TO CONFIRM: this line is carried over from the design mockup. Remove or edit if it is not accurate.
 const FOUNDER_STORY = "He made the first one for his wife, a golf game with their dogs in it.";
 
+
+// Screens from games Billy has built or is building. Real captures, cropped to the game window.
+const SHOTS = [
+  { src: "/games/shots/golf-tee.png", name: "GOLF", note: "The first custom game. Tee shots, putts and a dog on the course.", alt: "Golf game tee shot screen" },
+  { src: "/games/shots/loc-clinic.png", name: "LEGEND OF CHAD", note: "A top-down adventure starring a dog named Chad. In the works.", alt: "Legend of Chad overworld with a vet clinic" },
+  { src: "/games/shots/loc-found.png", name: "LEGEND OF CHAD", note: "Dungeons, items and a tiny hero with four legs.", alt: "Legend of Chad dungeon room" },
+  { src: "/games/shots/sbn-kitchen.png", name: "SUPER BOX NASTI", note: "A side-scrolling platformer with its own look. In the works.", alt: "Super Box Nasti kitchen level" },
+  { src: "/games/shots/sbn-pool.png", name: "SUPER BOX NASTI", note: "Pool levels, hazards and a lot of attitude.", alt: "Super Box Nasti underwater pool level" },
+  { src: "/games/shots/oil-play.png", name: "OIL SPILL", note: "A match puzzle, first made for iPhone.", alt: "Oil Spill puzzle board", cover: true },
+];
+
 const PRICE = "$399";
 const DELIVERY_DAYS = 21;
 
-function Demo() {
-  if (GOLF_DEMO && GOLF_DEMO.kind === "mp4") {
-    return (
-      <video
-        className={styles.media}
-        src={GOLF_DEMO.src}
-        poster="/games/golf-demo-poster.png"
-        controls
-        playsInline
-        preload="metadata"
-        aria-label="Golf game demo"
-      />
-    );
-  }
-  if (GOLF_DEMO && GOLF_DEMO.kind === "youtube") {
-    return (
-      <iframe
-        className={styles.media}
-        src={`https://www.youtube-nocookie.com/embed/${GOLF_DEMO.id}`}
-        title="Golf game demo"
-        loading="lazy"
-        allow="encrypted-media; picture-in-picture"
-        allowFullScreen
-      />
-    );
-  }
-  return (
-    <div className={styles.tape} role="img" aria-label="Demo tape loading. The golf game demo is not ready yet.">
-      <div className={`${styles.tapeTitle} ${styles.blink}`}>DEMO TAPE LOADING</div>
-      <div className={styles.tapeBar} aria-hidden="true">
-        <span className={styles.tapeFill} />
-      </div>
-      <div className={styles.tapeNote}>Golf demo coming soon</div>
-    </div>
-  );
-}
-
 export default function GamesPage() {
-  const hasDemo = GOLF_DEMO !== null;
+  const demoSrc = GOLF_DEMO && GOLF_DEMO.kind === "mp4" ? GOLF_DEMO.src : null;
   return (
     <div className={`${pixel.variable} ${term.variable} ${styles.root}`}>
       {/* TOP BAR */}
@@ -101,37 +78,55 @@ export default function GamesPage() {
       </header>
 
       <main>
-        {/* HERO */}
-        <section>
-          <div className={`${styles.wrap} ${styles.hero}`}>
-            <div className={styles.heroText}>
-              <div className={styles.mode}>
-                <svg width="35" height="30" viewBox="0 0 7 6" shapeRendering="crispEdges" aria-hidden="true" style={{ flex: "none" }}>
-                  <path fill="#ff4d6d" d="M1 0h2v1H1zM4 0h2v1H4zM0 1h7v2H0zM1 3h5v1H1zM2 4h3v1H2zM3 5h1v1H3z" />
-                </svg>
-                <span>2 PLAYER MODE</span>
-              </div>
-              <h1 className={styles.h1}>
-                A VIDEO GAME STARRING <span className={styles.gold}>YOU</span> AND YOUR PERSON.
-              </h1>
-              <p className={styles.lead}>
-                A custom retro game with you, your partner and your dogs in it. Pick 8-bit or 16-bit. It exists nowhere else.
-              </p>
-              <div className={styles.ctaRow}>
-                <a className={styles.btn} href="#order">
-                  PRESS START
-                </a>
-                <span className={styles.priceTag}>{PRICE}, one custom game</span>
-              </div>
+        {/* TITLE SCREEN */}
+        <section className={arcade.title}>
+          <div className={arcade.stars} aria-hidden="true" />
+          <div className={arcade.floor} aria-hidden="true" />
+          <div className={arcade.inner}>
+            <span className={`${arcade.press} ${styles.blink}`}>PRESS START</span>
+            <h1 className={arcade.logo}>
+              ECHO CHAMBER
+              <span className={arcade.logoSecond}>GAMES</span>
+            </h1>
+            <p className={arcade.tagline}>YOUR LIFE. YOUR STORY. YOUR GAME.</p>
+            <p className={arcade.h1Sub}>
+              A custom retro video game starring <span className={arcade.gold}>you</span>, your partner, your friends, your pets, even your business. Any genre. Played on your TV.
+            </p>
+            <div className={arcade.cta}>
+              <a className={styles.btn} href="#order">
+                PRESS START
+              </a>
+              <span className={styles.priceTag}>{PRICE}, one custom game</span>
             </div>
-            <div className={styles.screenWrap}>
-              <div className={styles.screen}>
-                <div className={`${styles.screenInner} ${hasDemo ? styles.screenFill : ""}`}>
-                  <Demo />
-                </div>
-              </div>
-              <div className={styles.caption}>The first game is golf.</div>
-            </div>
+          </div>
+        </section>
+
+        {/* TV */}
+        <section className={arcade.tvSection} aria-label="Golf game ad">
+          <RetroTV src={demoSrc} poster="/games/golf-demo-poster.png" />
+          <div className={arcade.tvCaption}>NOW PLAYING: THE GOLF GAME</div>
+        </section>
+
+        {/* PHOTO TO PIXEL ART, DRIVEN BY SCROLL */}
+        <PixelScroll />
+
+        {/* OTHER GAMES */}
+        <section id="more-games" className={arcade.gallery} aria-label="Other games Billy has built">
+          <div className={arcade.gHead}>
+            <h2 className={arcade.gTitle}>MORE GAMES FROM THE BUILDER</h2>
+            <p className={arcade.gSub}>Golf is the first custom game. Here is what else has come off the bench.</p>
+          </div>
+          <div className={arcade.gGrid}>
+            {SHOTS.map((s) => (
+              <figure className={arcade.shot} key={s.src}>
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img className={`${arcade.shotImg} ${s.cover ? arcade.shotTall : ""}`} src={s.src} alt={s.alt} loading="lazy" />
+                <figcaption className={arcade.shotCap}>
+                  <p className={arcade.shotName}>{s.name}</p>
+                  <p className={arcade.shotNote}>{s.note}</p>
+                </figcaption>
+              </figure>
+            ))}
           </div>
         </section>
 
@@ -154,7 +149,7 @@ export default function GamesPage() {
                 <div className={`${styles.kicker} ${styles.kPink}`}>LEVEL 2</div>
                 <h3 className={styles.h3}>WE BUILD IT</h3>
                 <p className={styles.p}>
-                  Billy builds your game start to finish, with your faces, your pets and your inside jokes baked in. It comes with original songs, or load your own music.
+                  Billy builds your game start to finish, with personalized characters of your people, your pets and your inside jokes baked in. It comes with original songs, or load your own music.
                 </p>
               </div>
               <div className={`${styles.card} ${styles.cardGold}`}>
