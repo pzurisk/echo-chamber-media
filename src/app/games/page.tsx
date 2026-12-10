@@ -53,8 +53,11 @@ const FOUNDER_STORY = "He made the first one for his wife, a golf game with thei
 // Screens from games Billy has built or is building. Real captures, cropped to the game window.
 const SHOTS = [
   { src: "/games/shots/golf-tee.png", name: "GOLF", note: "The first custom game. Billy tees off over the Vegas skyline with the dog beside him.", alt: "Golf game tee shot screen" },
-  { src: "/games/shots/loc-clinic.png", name: "LEGEND OF CHAD", note: "A top-down adventure starring a dog named Chad. In the works.", alt: "Legend of Chad overworld with a vet clinic" },
-  { src: "/games/shots/loc-found.png", name: "LEGEND OF CHAD", note: "Dungeons, items and a tiny hero with four legs.", alt: "Legend of Chad dungeon room" },
+  { src: "/games/shots/loc-clinic.png", name: "LEGEND OF CHAD", note: "A top-down adventure starring a dog named Chad. The vet's clinic is a creepy dog house. In the works.", alt: "Legend of Chad overworld with the vet clinic dog house" },
+  { src: "/games/shots/loc-pond.png", name: "LEGEND OF CHAD", note: "128 screens to explore. Nancy's kiddie pool heals Chad.", alt: "Legend of Chad Squirrel Pond screen with a kiddie pool" },
+  { src: "/games/shots/loc-vet.png", name: "LEGEND OF CHAD", note: "Dungeon boss: the Vet, and he throws syringes.", alt: "Legend of Chad boss fight against the Vet" },
+  { src: "/games/shots/loc-desert.png", name: "LEGEND OF CHAD", note: "A desert full of burrowing moles.", alt: "Legend of Chad desert screen with moles and cacti" },
+  { src: "/games/shots/loc-menu.png", name: "LEGEND OF CHAD", note: "Inventory screen, with a bone-shaped Tribone to collect.", alt: "Legend of Chad inventory screen" },
   { src: "/games/shots/sbn-kitchen.png", name: "SUPER BOX NASTI", note: "A side-scrolling platformer with its own look. In the works.", alt: "Super Box Nasti kitchen level" },
   { src: "/games/shots/sbn-pool.png", name: "SUPER BOX NASTI", note: "Pool levels, hazards and a lot of attitude.", alt: "Super Box Nasti underwater pool level" },
   { src: "/games/shots/oil-play.png", name: "OIL SPILL", note: "A match puzzle, first made for iPhone.", alt: "Oil Spill puzzle board" },
