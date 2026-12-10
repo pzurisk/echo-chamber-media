@@ -214,16 +214,3 @@
     animation: none;
   }
 }
-
-/* play a round */
-.playSection {
-  padding: 70px 20px;
-  background: #14103a;
-  text-align: center;
-}
-.playNote {
-  font-family: var(--font-term), monospace;
-  font-size: 22px;
-  color: #9a9ad0;
-  margin: 18px 0 0;
-}

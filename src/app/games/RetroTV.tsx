@@ -6,14 +6,49 @@ import styles from "./retrotv.module.css";
 type Props = {
   src: string | null;
   poster?: string;
+  playUrl?: string;
 };
 
 // A retro wood-panel TV. The ad plays on the screen once the TV scrolls into view.
-export default function RetroTV({ src, poster }: Props) {
+export default function RetroTV({ src, poster, playUrl }: Props) {
   const wrapRef = useRef<HTMLDivElement>(null);
   const videoRef = useRef<HTMLVideoElement>(null);
+  const playingRef = useRef(false);
   const [on, setOn] = useState(false);
   const [sound, setSound] = useState(false);
+  const [playing, setPlaying] = useState(false);
+  const [full, setFull] = useState(false);
+
+  useEffect(() => {
+    playingRef.current = playing;
+  }, [playing]);
+
+  function startGame() {
+    const v = videoRef.current;
+    if (v) v.pause();
+    setPlaying(true);
+    // Small phones: the TV glass is too small for touch controls, so go full screen.
+    if (typeof window !== "undefined" && window.matchMedia("(max-width: 760px)").matches) setFull(true);
+  }
+
+  function stopGame() {
+    setPlaying(false);
+    setFull(false);
+    const v = videoRef.current;
+    if (v) {
+      const p = v.play();
+      if (p && typeof p.catch === "function") p.catch(() => {});
+    }
+  }
+
+  useEffect(() => {
+    if (!full) return;
+    const prev = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    return () => {
+      document.body.style.overflow = prev;
+    };
+  }, [full]);
 
   useEffect(() => {
     const el = wrapRef.current;
@@ -24,6 +59,7 @@ export default function RetroTV({ src, poster }: Props) {
           const v = videoRef.current;
           if (e.isIntersecting) {
             setOn(true);
+            if (playingRef.current) continue;
             if (v) {
               const p = v.play();
               if (p && typeof p.catch === "function") p.catch(() => {});
@@ -74,16 +110,38 @@ export default function RetroTV({ src, poster }: Props) {
               <span className={styles.tapeTitle}>DEMO TAPE LOADING</span>
             </div>
           )}
+          {playUrl && !playing && src ? (
+            <button type="button" className={styles.start} onClick={startGame}>
+              <span className={styles.startText}>PRESS START</span>
+              <span className={styles.startSub}>TRY THE GAME</span>
+            </button>
+          ) : null}
+          {playing && !full && playUrl ? (
+            <iframe className={styles.game} src={playUrl} title="Play the golf game" allow="autoplay; fullscreen" />
+          ) : null}
           <div className={styles.scan} aria-hidden="true" />
           <div className={styles.shine} aria-hidden="true" />
         </div>
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img className={styles.frame} src="/games/tv-frame.png" alt="" aria-hidden="true" width={1000} height={813} />
       </div>
-      {src ? (
+      {playing && !full ? (
+        <button type="button" className={styles.sound} onClick={stopGame}>
+          BACK TO THE AD
+        </button>
+      ) : null}
+      {src && !playing ? (
         <button type="button" className={styles.sound} onClick={toggleSound} aria-pressed={sound}>
           {sound ? "SOUND OFF" : "SOUND ON"}
         </button>
+      ) : null}
+      {playing && full && playUrl ? (
+        <div className={styles.overlay} role="dialog" aria-label="Golf game">
+          <button type="button" className={styles.close} onClick={stopGame}>
+            CLOSE
+          </button>
+          <iframe className={styles.overlayGame} src={playUrl} title="Play the golf game" allow="autoplay; fullscreen" />
+        </div>
       ) : null}
     </div>
   );
