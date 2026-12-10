@@ -206,7 +206,7 @@ export default function GamesPage() {
                 A fully personalized game, built for you. It is a gift that is not sitting on a shelf at the mall.
               </p>
               <p className={styles.p}>
-                You pay a deposit up front and the balance later. Apple Pay, check or cash.
+                You pay $399 once, up front. Then your game shows up in 21 days. Apple Pay, check or cash.
               </p>
             </div>
             <div className={styles.priceCard}>
@@ -262,7 +262,7 @@ export default function GamesPage() {
               </div>
               <div className={styles.faqItem}>
                 <h3 className={`${styles.h3} ${styles.h3Small}`}>HOW DO WE PAY?</h3>
-                <p className={styles.p}>A deposit up front, then the balance. Apple Pay, check or cash.</p>
+                <p className={styles.p}>$399, paid once up front. No deposit, no balance. Apple Pay, check or cash.</p>
               </div>
               <div className={styles.faqItem}>
                 <h3 className={`${styles.h3} ${styles.h3Small}`}>WHO MAKES IT?</h3>

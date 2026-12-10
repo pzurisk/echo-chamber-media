@@ -26,9 +26,18 @@ export default function RetroTV({ src, poster, playUrl }: Props) {
   function startGame() {
     const v = videoRef.current;
     if (v) v.pause();
+    // Phones and tablets: the game opens in its own tab. Inside this page an iPhone ran out of memory and stalled on loading.
+    if (playUrl && typeof window !== "undefined" && window.matchMedia("(pointer: coarse), (max-width: 760px)").matches) {
+      const tab = window.open(playUrl, "_blank");
+      if (tab) tab.opener = null;
+      else window.location.assign(playUrl);
+      if (v) {
+        const p = v.play();
+        if (p && typeof p.catch === "function") p.catch(() => {});
+      }
+      return;
+    }
     setPlaying(true);
-    // Small phones: the TV glass is too small for touch controls, so go full screen.
-    if (typeof window !== "undefined" && window.matchMedia("(max-width: 760px)").matches) setFull(true);
   }
 
   function stopGame() {
