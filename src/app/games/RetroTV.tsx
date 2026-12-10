@@ -126,6 +126,9 @@ export default function RetroTV({ src, poster, playUrl }: Props) {
         <img className={styles.frame} src="/games/tv-frame.png" alt="" aria-hidden="true" width={1000} height={813} />
       </div>
       {playing && !full ? (
+        <p className={styles.keys}>ARROWS AIM · SPACE SWING · Q/E CLUB · Z/C STANCE · X BACK</p>
+      ) : null}
+      {playing && !full ? (
         <button type="button" className={styles.sound} onClick={stopGame}>
           BACK TO THE AD
         </button>
