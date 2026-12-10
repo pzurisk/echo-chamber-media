@@ -92,7 +92,7 @@ export default function RetroTV({ src, poster, playUrl }: Props) {
   return (
     <div className={styles.set} ref={wrapRef}>
       <div className={styles.stage}>
-        <div className={`${styles.screen} ${on ? styles.powerOn : styles.powerOff}`}>
+        <div className={`${styles.screen} ${on ? styles.powerOn : styles.powerOff} ${playing && !full ? styles.curved : ""}`}>
           {src ? (
             <video
               ref={videoRef}
@@ -117,14 +117,16 @@ export default function RetroTV({ src, poster, playUrl }: Props) {
             </button>
           ) : null}
           {playing && !full && playUrl ? (
-            <iframe className={styles.game} src={playUrl} title="Play the golf game" allow="autoplay; fullscreen" />
+            <iframe className={styles.game} src={`${playUrl}?tv=1`} title="Play the golf game" allow="autoplay; fullscreen" />
           ) : null}
           {!playing ? (
             <>
               <div className={styles.scan} aria-hidden="true" />
               <div className={styles.shine} aria-hidden="true" />
             </>
-          ) : null}
+          ) : (
+            <div className={styles.tube} aria-hidden="true" />
+          )}
         </div>
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img className={styles.frame} src="/games/tv-frame.png" alt="" aria-hidden="true" width={1000} height={813} />
