@@ -119,8 +119,12 @@ export default function RetroTV({ src, poster, playUrl }: Props) {
           {playing && !full && playUrl ? (
             <iframe className={styles.game} src={playUrl} title="Play the golf game" allow="autoplay; fullscreen" />
           ) : null}
-          <div className={styles.scan} aria-hidden="true" />
-          <div className={styles.shine} aria-hidden="true" />
+          {!playing ? (
+            <>
+              <div className={styles.scan} aria-hidden="true" />
+              <div className={styles.shine} aria-hidden="true" />
+            </>
+          ) : null}
         </div>
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img className={styles.frame} src="/games/tv-frame.png" alt="" aria-hidden="true" width={1000} height={813} />
