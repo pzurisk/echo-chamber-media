@@ -4,7 +4,7 @@ import { SITE } from "@/lib/site";
 import GamesForm from "./GamesForm";
 import styles from "./games.module.css";
 import arcade from "./arcade.module.css";
-import RetroTV from "./RetroTV";
+import GameSystem from "./GameSystem";
 import TapScene from "./TapScene";
 
 // Hidden page. Not linked from anywhere, not in sitemap.ts, and noindex below.
@@ -39,12 +39,7 @@ export const metadata: Metadata = {
   },
 };
 
-// Demo clip for the golf game. Leave null until there is a real clip.
-// To switch it on, use one of these and nothing else:
-//   { kind: "mp4", src: "/games/golf-demo.mp4" }   (put the file in public/games/, keep it under about 15 MB)
-//   { kind: "youtube", id: "VIDEO_ID" }            (unlisted YouTube video, youtube-nocookie.com is already in the CSP)
-type DemoClip = { kind: "mp4"; src: string } | { kind: "youtube"; id: string } | null;
-const GOLF_DEMO = { kind: "mp4", src: "/games/golf-demo.mp4" } as DemoClip;
+// The golf demo clip and the other games live in GameSystem.tsx (cartridges).
 
 // BILLY TO CONFIRM: this line is carried over from the design mockup. Remove or edit if it is not accurate.
 const FOUNDER_STORY = "He made the first one for his wife, a golf game with their dogs in it.";
@@ -67,7 +62,6 @@ const PRICE = "$399";
 const DELIVERY_DAYS = 21;
 
 export default function GamesPage() {
-  const demoSrc = GOLF_DEMO && GOLF_DEMO.kind === "mp4" ? GOLF_DEMO.src : null;
   return (
     <div className={`${pixel.variable} ${term.variable} ${styles.root}`}>
       {/* TOP BAR */}
@@ -105,9 +99,8 @@ export default function GamesPage() {
         </section>
 
         {/* TV */}
-        <section className={arcade.tvSection} aria-label="Golf game ad">
-          <RetroTV src={demoSrc} poster="/games/golf-demo-poster.png" playUrl="https://pzurisk.github.io/ecm-play/golf/" />
-          <div className={arcade.tvCaption}>NOW PLAYING: THE GOLF GAME</div>
+        <section className={arcade.tvSection} aria-label="Game system with cartridges">
+          <GameSystem />
         </section>
 
         {/* TAP THE PHOTO: power up, people step out, pixel art, tee off */}

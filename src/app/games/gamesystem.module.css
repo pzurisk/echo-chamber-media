@@ -1,0 +1,270 @@
+/* The game system in front of the TV and its cartridge shelf. Sizes use the container width so it scales with the TV. */
+.system {
+  width: min(820px, 94vw);
+  margin: 0 auto;
+  container-type: inline-size;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+/* Console, drawn in CSS: a flat grey box with a slot on top. The cartridge sinks behind the front lip. */
+.console {
+  position: relative;
+  width: 62cqw;
+  margin-top: -9cqw;
+  z-index: 3;
+}
+.cartZone {
+  position: relative;
+  height: 11cqw;
+}
+.slotGhost {
+  position: absolute;
+  left: 50%;
+  top: 0;
+  width: 24cqw;
+  height: 21cqw;
+  transform: translateX(-50%);
+  pointer-events: none;
+}
+.inserted {
+  position: absolute;
+  left: 50%;
+  top: 0;
+  width: 24cqw;
+  height: 21cqw;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+  transform: translateX(-50%);
+  z-index: 1;
+}
+.inserted:focus-visible,
+.shelfBtn:focus-visible {
+  outline: 3px solid #6ef;
+  outline-offset: 3px;
+}
+.pushed {
+  animation: pushIn 0.28s ease-out forwards;
+}
+@keyframes pushIn {
+  to {
+    transform: translateX(-50%) translateY(4cqw);
+  }
+}
+.body {
+  position: relative;
+  z-index: 2;
+  height: 15cqw;
+  border-radius: 1.2cqw 1.2cqw 2cqw 2cqw;
+  background: linear-gradient(180deg, #bdbdc9 0%, #9a9aab 12%, #85859a 55%, #6a6a80 100%);
+  box-shadow: inset 0 0.5cqw 0 rgba(255, 255, 255, 0.5), inset 0 -1cqw 0 rgba(0, 0, 0, 0.28), 0 2cqw 3cqw rgba(0, 0, 0, 0.55);
+  border: 0.45cqw solid #3a3a52;
+}
+.slotLip {
+  position: absolute;
+  left: 50%;
+  top: -0.2cqw;
+  width: 27cqw;
+  height: 2.6cqw;
+  transform: translateX(-50%);
+  border-radius: 0.8cqw;
+  background: linear-gradient(180deg, #1a1a2c, #2d2d44);
+  box-shadow: inset 0 -0.4cqw 0 rgba(255, 255, 255, 0.18);
+}
+.led {
+  position: absolute;
+  left: 5cqw;
+  top: 5.2cqw;
+  width: 1.6cqw;
+  height: 1.6cqw;
+  border-radius: 50%;
+  background: #4a1a1a;
+  box-shadow: inset 0 0 0.3cqw #000;
+}
+.led[data-on="1"] {
+  background: #ff3b3b;
+  box-shadow: 0 0 1.6cqw 0.3cqw #ff3b3b;
+}
+.brandplate {
+  position: absolute;
+  left: 50%;
+  top: 7.4cqw;
+  transform: translateX(-50%);
+  font-family: var(--font-pixel, monospace);
+  font-size: 2cqw;
+  letter-spacing: 0.3cqw;
+  color: #2b2b44;
+  text-shadow: 0.2cqw 0.2cqw 0 rgba(255, 255, 255, 0.4);
+}
+.ports {
+  position: absolute;
+  right: 4.5cqw;
+  top: 5cqw;
+  display: flex;
+  gap: 1.4cqw;
+}
+.ports i {
+  width: 3cqw;
+  height: 2cqw;
+  border-radius: 0.5cqw;
+  background: #20202f;
+  box-shadow: inset 0 0.3cqw 0 rgba(0, 0, 0, 0.6), 0 0.2cqw 0 rgba(255, 255, 255, 0.35);
+}
+
+.caption {
+  margin: 3.4cqw 0 0;
+  font-family: var(--font-pixel, monospace);
+  font-size: clamp(0.6rem, 2.1cqw, 0.95rem);
+  letter-spacing: 0.14em;
+  color: #ffd24a;
+  text-align: center;
+}
+.note {
+  margin: 0.8rem 0 0;
+  max-width: 62ch;
+  padding: 0 4px;
+  font-family: var(--font-term, monospace);
+  font-size: clamp(1.05rem, 3.2cqw, 1.3rem);
+  line-height: 1.25;
+  color: #cfcff5;
+  text-align: center;
+}
+
+/* Shelf of cartridges */
+.shelf {
+  list-style: none;
+  margin: 3cqw 0 0;
+  padding: 2.2cqw 2cqw 2.6cqw;
+  width: 100%;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1.8cqw;
+  border-radius: 1.2cqw;
+  background: linear-gradient(180deg, #1c1250 0%, #120a34 100%);
+  box-shadow: inset 0 0.6cqw 0 rgba(255, 255, 255, 0.08), 0 0 0 0.4cqw #2a1a70;
+}
+.slot {
+  display: grid;
+  place-items: end center;
+  min-height: 19cqw;
+  border-radius: 0.8cqw;
+  background: rgba(0, 0, 0, 0.35);
+  box-shadow: inset 0 0.5cqw 1cqw rgba(0, 0, 0, 0.6);
+}
+.shelfBtn {
+  position: relative;
+  z-index: 5;
+  width: 90%;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+  transform-origin: top left;
+}
+.shelfBtn:disabled {
+  cursor: default;
+}
+.shelfBtn:hover:not(:disabled) {
+  filter: brightness(1.15);
+}
+.away {
+  visibility: hidden;
+}
+.bob {
+  animation: bob 1.8s ease-in-out infinite;
+}
+.slot:nth-child(2) .bob {
+  animation-delay: 0.2s;
+}
+.slot:nth-child(3) .bob {
+  animation-delay: 0.4s;
+}
+.slot:nth-child(4) .bob {
+  animation-delay: 0.6s;
+}
+@keyframes bob {
+  50% {
+    transform: translateY(-1.1cqw);
+  }
+}
+
+/* The cartridge itself */
+.cart {
+  position: relative;
+  display: block;
+  width: 100%;
+  aspect-ratio: 24 / 21;
+  border-radius: 6% 6% 4% 4%;
+  background: linear-gradient(180deg, #4b4b5f 0%, #34344a 60%, #26263a 100%);
+  box-shadow: inset 0 0.4cqw 0 rgba(255, 255, 255, 0.22), inset 0 -0.5cqw 0 rgba(0, 0, 0, 0.45), 0 0.6cqw 1cqw rgba(0, 0, 0, 0.55);
+  border: 0.3cqw solid #181826;
+  overflow: hidden;
+}
+.cartNotch {
+  position: absolute;
+  left: 50%;
+  top: 0;
+  width: 42%;
+  height: 7%;
+  transform: translateX(-50%);
+  background: #181826;
+  border-radius: 0 0 40% 40%;
+}
+.cartLabel {
+  position: absolute;
+  left: 9%;
+  right: 9%;
+  top: 14%;
+  bottom: 22%;
+  display: flex;
+  flex-direction: column;
+  border-radius: 4%;
+  overflow: hidden;
+  background: #f2efe4;
+  border: 0.25cqw solid var(--stripe);
+}
+.cartArt {
+  flex: 1 1 auto;
+  background-size: cover;
+  background-position: center;
+  image-rendering: pixelated;
+}
+.cartName {
+  flex: 0 0 auto;
+  padding: 3% 4%;
+  background: var(--stripe);
+  color: #fff;
+  font-family: var(--font-pixel, monospace);
+  font-size: clamp(0.28rem, 1.05cqw, 0.52rem);
+  line-height: 1.25;
+  text-align: center;
+  text-shadow: 0.15cqw 0.15cqw 0 rgba(0, 0, 0, 0.55);
+}
+.cartRidges {
+  position: absolute;
+  left: 12%;
+  right: 12%;
+  bottom: 5%;
+  height: 11%;
+  background: repeating-linear-gradient(90deg, #12121e 0 6%, #3a3a52 6% 12%);
+  border-radius: 8%;
+}
+
+@media (max-width: 560px) {
+  .shelf {
+    gap: 1.2cqw;
+    padding: 2cqw 1.2cqw;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .bob,
+  .pushed {
+    animation: none;
+  }
+  .pushed {
+    transform: translateX(-50%) translateY(4cqw);
+  }
+}

@@ -3,14 +3,40 @@
 import { useEffect, useRef, useState } from "react";
 import styles from "./retrotv.module.css";
 
+export type Slide = { src: string; alt: string };
+
 type Props = {
   src: string | null;
   poster?: string;
   playUrl?: string;
+  /** Screens that cycle on the glass for games with no video. */
+  slides?: Slide[];
+  /** Nothing in the console: show the attract screen. */
+  idle?: boolean;
+  /** Names the picture for screen readers. */
+  title?: string;
 };
 
+// Real screens from a game that has no clip yet, cycling like a demo reel.
+function Slides({ slides }: { slides: Slide[] }) {
+  const [i, setI] = useState(0);
+  useEffect(() => {
+    if (slides.length < 2) return;
+    const t = setInterval(() => setI((n) => (n + 1) % slides.length), 2800);
+    return () => clearInterval(t);
+  }, [slides]);
+  return (
+    <div className={styles.slides}>
+      {slides.map((sl, k) => (
+        // eslint-disable-next-line @next/next/no-img-element
+        <img key={sl.src} className={`${styles.slide} ${k === i ? styles.slideOn : ""}`} src={sl.src} alt={k === i ? sl.alt : ""} />
+      ))}
+    </div>
+  );
+}
+
 // A retro wood-panel TV. The ad plays on the screen once the TV scrolls into view.
-export default function RetroTV({ src, poster, playUrl }: Props) {
+export default function RetroTV({ src, poster, playUrl, slides, idle, title = "Game demo" }: Props) {
   const wrapRef = useRef<HTMLDivElement>(null);
   const videoRef = useRef<HTMLVideoElement>(null);
   const playingRef = useRef(false);
@@ -18,6 +44,13 @@ export default function RetroTV({ src, poster, playUrl }: Props) {
   const [sound, setSound] = useState(false);
   const [playing, setPlaying] = useState(false);
   const [full, setFull] = useState(false);
+  const [boot, setBoot] = useState(!idle);       // a short burst of static each time a cartridge goes in
+
+  useEffect(() => {
+    if (!boot) return;
+    const t = setTimeout(() => setBoot(false), 850);
+    return () => clearTimeout(t);
+  }, [boot]);
 
   useEffect(() => {
     playingRef.current = playing;
@@ -102,7 +135,12 @@ export default function RetroTV({ src, poster, playUrl }: Props) {
     <div className={styles.set} ref={wrapRef}>
       <div className={styles.stage}>
         <div className={`${styles.screen} ${on ? styles.powerOn : styles.powerOff} ${playing && !full ? styles.curved : ""}`}>
-          {src ? (
+          {idle ? (
+            <div className={styles.attract}>
+              <span className={styles.attractText}>INSERT A CARTRIDGE</span>
+              <span className={styles.attractSub}>TAP ONE BELOW</span>
+            </div>
+          ) : src ? (
             <video
               ref={videoRef}
               className={styles.video}
@@ -112,14 +150,17 @@ export default function RetroTV({ src, poster, playUrl }: Props) {
               loop
               playsInline
               preload="metadata"
-              aria-label="Golf game demo ad"
+              aria-label={title}
             />
+          ) : slides && slides.length ? (
+            <Slides slides={slides} />
           ) : (
             <div className={styles.tape} role="img" aria-label="Demo tape loading">
               <span className={styles.tapeTitle}>DEMO TAPE LOADING</span>
             </div>
           )}
-          {playUrl && !playing && src ? (
+          {boot ? <div className={styles.noise} aria-hidden="true" /> : null}
+          {playUrl && !playing && src && !idle ? (
             <button type="button" className={styles.start} onClick={startGame}>
               <span className={styles.startText}>PRESS START</span>
               <span className={styles.startSub}>TRY THE GAME</span>
@@ -148,7 +189,7 @@ export default function RetroTV({ src, poster, playUrl }: Props) {
           BACK TO THE AD
         </button>
       ) : null}
-      {src && !playing ? (
+      {src && !playing && !idle ? (
         <button type="button" className={styles.sound} onClick={toggleSound} aria-pressed={sound}>
           {sound ? "SOUND OFF" : "SOUND ON"}
         </button>
