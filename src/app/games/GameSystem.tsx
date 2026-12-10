@@ -16,6 +16,8 @@ type Game = {
   note: string;
   video?: { src: string; poster: string };
   playUrl?: string;
+  /** Key hint shown under the TV while the game runs. */
+  keys?: string;
   slides?: Slide[];
 };
 
@@ -51,7 +53,9 @@ const GAMES: Game[] = [
     cart: "SUPER BOX NASTI",
     art: "/games/shots/sbn-kitchen.png",
     color: "#f08a1c",
-    note: "A side-scrolling platformer with its own look. Real screens from the build. In the works.",
+    note: "Playable right here. Press start on the TV. A short slice of Level 1-1.",
+    playUrl: "https://pzurisk.github.io/ecm-play/superboxnasti/",
+    keys: "ARROWS MOVE · Z JUMP · X RUN · ENTER START",
     slides: [
       { src: "/games/shots/sbn-kitchen.png", alt: "Super Box Nasti kitchen level" },
       { src: "/games/shots/sbn-pool.png", alt: "Super Box Nasti underwater pool level" },
@@ -152,6 +156,8 @@ export default function GameSystem() {
         src={game?.video?.src ?? null}
         poster={game?.video?.poster}
         playUrl={game?.playUrl}
+        keys={game?.keys}
+        gameName={game?.title}
         slides={game?.slides}
         title={game ? `${game.title} demo` : "Game system waiting for a cartridge"}
       />

@@ -15,6 +15,10 @@ type Props = {
   idle?: boolean;
   /** Names the picture for screen readers. */
   title?: string;
+  /** Key hint under the TV while the game runs. Defaults to the golf keys. */
+  keys?: string;
+  /** Game name for the iframe label. */
+  gameName?: string;
 };
 
 // Real screens from a game that has no clip yet, cycling like a demo reel.
@@ -36,7 +40,7 @@ function Slides({ slides }: { slides: Slide[] }) {
 }
 
 // A retro wood-panel TV. The ad plays on the screen once the TV scrolls into view.
-export default function RetroTV({ src, poster, playUrl, slides, idle, title = "Game demo" }: Props) {
+export default function RetroTV({ src, poster, playUrl, slides, idle, title = "Game demo", keys = "ARROWS AIM · SPACE SWING · Q/E CLUB · Z/C STANCE · X BACK", gameName = "THE GOLF GAME" }: Props) {
   const wrapRef = useRef<HTMLDivElement>(null);
   const videoRef = useRef<HTMLVideoElement>(null);
   const playingRef = useRef(false);
@@ -160,14 +164,14 @@ export default function RetroTV({ src, poster, playUrl, slides, idle, title = "G
             </div>
           )}
           {boot ? <div className={styles.noise} aria-hidden="true" /> : null}
-          {playUrl && !playing && src && !idle ? (
+          {playUrl && !playing && (src || (slides && slides.length > 0)) && !idle ? (
             <button type="button" className={styles.start} onClick={startGame}>
               <span className={styles.startText}>PRESS START</span>
               <span className={styles.startSub}>TRY THE GAME</span>
             </button>
           ) : null}
           {playing && !full && playUrl ? (
-            <iframe className={styles.game} src={`${playUrl}?tv=1`} title="Play the golf game" allow="autoplay; fullscreen" />
+            <iframe className={styles.game} src={`${playUrl}?tv=1`} title={`Play ${gameName}`} allow="autoplay; fullscreen" />
           ) : null}
           {!playing ? (
             <>
@@ -182,7 +186,7 @@ export default function RetroTV({ src, poster, playUrl, slides, idle, title = "G
         <img className={styles.frame} src="/games/tv-frame.png" alt="" aria-hidden="true" width={1000} height={813} />
       </div>
       {playing && !full ? (
-        <p className={styles.keys}>ARROWS AIM · SPACE SWING · Q/E CLUB · Z/C STANCE · X BACK</p>
+        <p className={styles.keys}>{keys}</p>
       ) : null}
       {playing && !full ? (
         <button type="button" className={styles.sound} onClick={stopGame}>
@@ -195,11 +199,11 @@ export default function RetroTV({ src, poster, playUrl, slides, idle, title = "G
         </button>
       ) : null}
       {playing && full && playUrl ? (
-        <div className={styles.overlay} role="dialog" aria-label="Golf game">
+        <div className={styles.overlay} role="dialog" aria-label={gameName}>
           <button type="button" className={styles.close} onClick={stopGame}>
             CLOSE
           </button>
-          <iframe className={styles.overlayGame} src={playUrl} title="Play the golf game" allow="autoplay; fullscreen" />
+          <iframe className={styles.overlayGame} src={playUrl} title={`Play ${gameName}`} allow="autoplay; fullscreen" />
         </div>
       ) : null}
     </div>
