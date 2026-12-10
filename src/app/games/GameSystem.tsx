@@ -38,7 +38,9 @@ const GAMES: Game[] = [
     cart: "LEGEND OF CHAD",
     art: "/games/shots/loc-pond.png",
     color: "#d8452f",
-    note: "A top-down adventure starring a dog. Real screens from the build. In the works.",
+    note: "Playable right here. Press start on the TV. A short slice: the yard, Nancy's shop, and the Vet's clinic.",
+    playUrl: "https://pzurisk.github.io/ecm-play/legendofchad/",
+    keys: "ARROWS MOVE · Z SWING · X ITEM · ENTER START",
     slides: [
       { src: "/games/shots/loc-clinic.png", alt: "Legend of Chad overworld with the vet clinic dog house" },
       { src: "/games/shots/loc-pond.png", alt: "Legend of Chad Squirrel Pond screen with a kiddie pool" },
