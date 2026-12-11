@@ -59,6 +59,10 @@ const SHOTS = [
 ];
 
 const PRICE = "$399";
+
+// The DIY guide sells on Gumroad (shop billyzurisk). Plain link, no Gumroad script, so no CSP change.
+// It only works once the Gumroad product is published.
+const GUIDE_URL = "https://billyzurisk.gumroad.com/l/qnonlh";
 const DELIVERY_DAYS = 21;
 
 export default function GamesPage() {
@@ -230,6 +234,41 @@ export default function GamesPage() {
               <p className={styles.sub}>Tell us about your crew. Billy reads every one and writes back personally.</p>
             </div>
             <GamesForm />
+          </div>
+        </section>
+
+        {/* DIY GUIDE */}
+        <section id="guide">
+          <div className={`${styles.wrap} ${styles.priceRow}`}>
+            <div className={styles.guideArt}>
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img
+                className={styles.guideImg}
+                src="/games/guide/guide-cover.png"
+                alt="Make Them a Video Game guide cover, with a level from Super Box Nasti"
+                loading="lazy"
+              />
+            </div>
+            <div className={styles.priceCopy}>
+              <div className={`${styles.kicker} ${styles.kPink}`}>BONUS LEVEL</div>
+              <h2 className={styles.h2}>RATHER BUILD IT YOURSELF?</h2>
+              <p className={styles.sub}>Get the guide, $19.</p>
+              <p className={styles.p}>
+                Make Them a Video Game walks you through a retro platformer starring someone you love. No coding. You plan it with a chat AI, an AI coding tool builds it, and it plays on your TV. Billy rebuilt a Super Box Nasti level with the same steps.
+              </p>
+              <ul className={styles.list}>
+                <li>A 25-page PDF guide, plus an EPUB for your phone</li>
+                <li>34 copy-and-paste prompts</li>
+                <li>Plays on Apple TV, Google TV, many Fire TV models or a Raspberry Pi</li>
+                <li>Needs a Mac or Windows computer and a paid AI plan for the build steps</li>
+              </ul>
+              <div className={styles.ctaRow}>
+                <a className={styles.btn} href={GUIDE_URL}>
+                  GET THE GUIDE, $19
+                </a>
+              </div>
+              <p className={styles.guideNote}>Instant download through Gumroad. You build the game, not Billy.</p>
+            </div>
           </div>
         </section>
 
