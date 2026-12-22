@@ -2,21 +2,32 @@
 
 import { useState, useEffect } from "react";
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 
 const leftLinks = [
-  { label: "Films", href: "/elopements" },
-  { label: "Photography", href: "/photos" },
+  { label: "Work", href: "/#work" },
   { label: "Music Videos", href: "/music-videos" },
+  { label: "Weddings", href: "/elopements" },
 ];
-const rightLinks = [
-  { label: "Journal", href: "/blog" },
-  { label: "Inquire", href: "/#date" },
-];
-const allLinks = [...leftLinks, ...rightLinks];
+
+// Inquire goes to the form that fits the page: weddings and photos ask for a date,
+// music videos ask about the song, everything else goes to the homepage project form.
+function inquireHref(path: string) {
+  if (path.startsWith("/elopements") || path.startsWith("/photos")) return "/elopements#date";
+  if (path.startsWith("/music-videos")) return "/music-videos#contact";
+  if (path.startsWith("/corporate-video")) return "/corporate-video-production-las-vegas#contact";
+  return "/#contact";
+}
 
 // overlay: sits transparent over a full-bleed hero (the homepage) and fills in with
 // ivory once the visitor scrolls. Everywhere else it is solid ivory from the start.
 export default function Navbar({ overlay = false }: { overlay?: boolean }) {
+  const rightLinks = [
+    { label: "Photography", href: "/photos" },
+    { label: "Journal", href: "/blog" },
+    { label: "Inquire", href: inquireHref(usePathname() ?? "/") },
+  ];
+  const allLinks = [...leftLinks, ...rightLinks];
   const [scrolled, setScrolled] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
 

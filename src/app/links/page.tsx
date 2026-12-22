@@ -42,7 +42,7 @@ const primaryLinks: LinkItem[] = [
   {
     label: "Watch the Films",
     description: "Luciano and Muriel, our featured Las Vegas elopement film.",
-    href: "/#work",
+    href: "/elopements#work",
   },
 ];
 

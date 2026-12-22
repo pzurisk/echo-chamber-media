@@ -15,6 +15,9 @@ const config: Config = {
           charcoal: "#2D2D2D",
           gold: "#C9A84C",
           "gold-hover": "#D4B85C",
+          // Homepage accent, matched to the shirt in Billy's portrait (his pick over gold, 2026-12-22).
+          orange: "#FF7A3D",
+          "orange-hover": "#FF9562",
           "off-white": "#F5F5F5",
           gray: "#A0A0A0",
           red: "#C94C4C",

@@ -10,7 +10,7 @@ export default function Footer() {
       <div className="mx-auto flex max-w-[1312px] flex-col gap-10 md:flex-row md:justify-between">
         <div className="flex flex-col gap-2">
           <span className="font-display text-[26px] text-ink">Echo Chamber Media</span>
-          <span className="font-sans text-[15px] text-muted">Elopement films and music videos. Las Vegas, NV.</span>
+          <span className="font-sans text-[15px] text-muted">Ads, films and music videos. Las Vegas, NV.</span>
         </div>
         <div className="flex flex-wrap gap-x-12 gap-y-8 md:gap-x-16">
           <div className="flex flex-col gap-2.5">

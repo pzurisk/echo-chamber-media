@@ -8,7 +8,7 @@ export const SITE = {
   email: "echochambermediasales@gmail.com",
   googleReviews: "https://g.page/r/CeKYhZnRAYC1EBM",
   booking: "https://calendar.app.google/V6EFC7Cv3rJHxAdGA",
-  instagram: "https://instagram.com/chunkdude",
+  instagram: "https://instagram.com/echochambermediaco",
   tiktok: "https://www.tiktok.com/@billyzurisk",
 } as const;
 

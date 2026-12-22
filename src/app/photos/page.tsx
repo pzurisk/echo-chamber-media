@@ -46,7 +46,7 @@ export default function PhotosPage() {
               The Venetian, downtown neon, the High Roller and Red Rock at golden hour. Add photos to any film for $500, shot in the same session.
             </p>
             <div className="mt-8 flex flex-col gap-4 sm:flex-row">
-              <Button variant="ink" href="/#date">Check your date</Button>
+              <Button variant="ink" href="/elopements#date">Check your date</Button>
               <Button variant="ink-outline" href="/elopements#packages">See pricing</Button>
             </div>
           </div>
@@ -60,7 +60,7 @@ export default function PhotosPage() {
           <div className="mx-auto flex max-w-[640px] flex-col items-center gap-4">
             <h2 className="font-display text-3xl text-ink md:text-5xl">Tell me your date.</h2>
             <p className="text-[17px] leading-[1.6] text-muted">Free 20 minute call. I reply within 24 hours.</p>
-            <Button variant="ink" href="/#date">Check your date</Button>
+            <Button variant="ink" href="/elopements#date">Check your date</Button>
           </div>
         </section>
       </main>

@@ -128,7 +128,7 @@ const jsonLd = {
   telephone: "+1-916-468-9419",
   email: "echochambermediasales@gmail.com",
   description:
-    "Las Vegas photo and film company making engagement and elopement photos, cinematic films and music videos.",
+    "Las Vegas video production company run by filmmaker Billy Zurisk. Ads, brand films, interviews, music videos and wedding films.",
   priceRange: "$$",
   address: {
     "@type": "PostalAddress",
@@ -158,6 +158,7 @@ const jsonLd = {
     "@type": "OfferCatalog",
     name: "Film Services",
     itemListElement: [
+      { "@type": "Offer", itemOffered: { "@type": "Service", name: "Commercial and Brand Video Production" } },
       { "@type": "Offer", itemOffered: { "@type": "Service", name: "Las Vegas Elopement Videography" } },
       { "@type": "Offer", itemOffered: { "@type": "Service", name: "Las Vegas Engagement and Wedding Photography" } },
       { "@type": "Offer", itemOffered: { "@type": "Service", name: "Music Video Production" } },

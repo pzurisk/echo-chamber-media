@@ -7,7 +7,7 @@ type GtagWindow = Window & { gtag?: (...args: unknown[]) => void };
 
 // Phone only. A slim bar pinned to the bottom once the visitor scrolls past the hero,
 // hidden again while the inquiry form (#date) is on screen so it never covers the submit button.
-export default function MobileCta({ dateHref = "/#date" }: { dateHref?: string }) {
+export default function MobileCta({ dateHref = "/elopements#date" }: { dateHref?: string }) {
   const [past, setPast] = useState(false);
   const [formInView, setFormInView] = useState(false);
 
