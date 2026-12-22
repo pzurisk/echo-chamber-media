@@ -49,7 +49,7 @@ const primaryLinks: LinkItem[] = [
 const serviceLinks: LinkItem[] = [
   {
     label: "Weddings & Elopements",
-    description: "Cinematic Las Vegas wedding films from $500. Chapel, downtown, or desert.",
+    description: "Cinematic Las Vegas wedding films from $1,000. Chapel, downtown, or desert.",
     href: "/elopements",
   },
   {
