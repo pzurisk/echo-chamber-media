@@ -1,7 +1,11 @@
-// The six films on the homepage, in order. Roles come from Billy (2026-12-22) and the
+// The films on the homepage, in order. Roles come from Billy (2026-12-22) and the
 // YouTube descriptions. Dates and lengths are the real values from YouTube.
 export interface Film {
-  id: string;
+  // YouTube id, or null for a film hosted on this site (then set file).
+  id: string | null;
+  file?: string;
+  // The film is vertical: phones get /home/<slug>-tall.* as the background.
+  tall?: boolean;
   slug: string;
   title: string;
   kind: string;
@@ -12,6 +16,18 @@ export interface Film {
 }
 
 export const HOME_FILMS: Film[] = [
+  {
+    id: null,
+    file: "/films/titos.mp4",
+    tall: true,
+    slug: "titos",
+    title: "Tito's",
+    kind: "Spec product ad, 0:29",
+    text: "One bottle and no client. Tito's did not ask for this. Imagine if somebody did.",
+    role: "Shot and edited",
+    uploaded: "2026-12-22T12:00:00-08:00",
+    duration: "PT29S",
+  },
   {
     id: "QXUg9BVl2yo",
     slug: "chair",
@@ -51,6 +67,17 @@ export const HOME_FILMS: Film[] = [
     role: "Directed, shot and edited",
     uploaded: "2026-06-22T13:24:25-07:00",
     duration: "PT58S",
+  },
+  {
+    id: null,
+    file: "/films/hollow-mute.mp4",
+    slug: "hollowmute",
+    title: "Hollow Mute",
+    kind: "Live music video, 0:59",
+    text: "Mosh Rattle, live on the patio at Evel Pie in downtown Las Vegas.",
+    role: "Shot and edited",
+    uploaded: "2026-12-22T12:00:00-08:00",
+    duration: "PT59S",
   },
   {
     id: "UnqTEQxPWwo",

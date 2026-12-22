@@ -58,11 +58,12 @@ const filmsLd = {
     "@type": "VideoObject",
     name: f.title,
     description: f.text,
-    thumbnailUrl: ytThumb(f.id),
+    thumbnailUrl: f.id ? ytThumb(f.id) : `https://echochambermedia.com/home/${f.slug}.jpg`,
     uploadDate: f.uploaded,
     duration: f.duration,
-    embedUrl: `https://www.youtube.com/embed/${f.id}`,
-    contentUrl: `https://youtu.be/${f.id}`,
+    ...(f.id
+      ? { embedUrl: `https://www.youtube.com/embed/${f.id}`, contentUrl: `https://youtu.be/${f.id}` }
+      : { contentUrl: `https://echochambermedia.com${f.file}` }),
   })),
 };
 
@@ -104,7 +105,7 @@ export default function Home() {
 
         <div id="work">
           {HOME_FILMS.map((f) => (
-            <FilmScreen key={f.id} film={f} />
+            <FilmScreen key={f.slug} film={f} />
           ))}
         </div>
 
