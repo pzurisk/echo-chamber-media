@@ -55,22 +55,35 @@ export default function FilmScreen({ film }: { film: Film }) {
             <h2 className="mt-2 text-balance font-heading text-[clamp(40px,8vw,124px)] leading-[1.02]">{film.title}</h2>
             <p className="mt-4 max-w-[52ch] font-body text-[17px] leading-[1.6] md:text-xl">{film.text}</p>
             <p className="mt-2.5 font-body text-[17px] font-semibold text-brand-orange">{film.role}</p>
-            <a
-              ref={watchRef}
-              href={film.id ? `https://youtu.be/${film.id}` : film.file}
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label={`Watch ${film.title}`}
-              onClick={(e) => {
-                if (e.metaKey || e.ctrlKey) return;
-                e.preventDefault();
-                (window as GtagWindow).gtag?.("event", "film_play", { event_category: "engagement", event_label: film.slug, value: 1 });
-                setPlaying(true);
-              }}
-              className="mt-6 inline-flex h-12 items-center border-2 border-[#F5F1EA]/60 bg-black/40 px-6 font-body text-base font-semibold transition-colors hover:bg-[#F5F1EA] hover:text-[#14110C]"
-            >
-              Watch it
-            </a>
+            <div className="mt-6 flex flex-wrap items-center gap-x-6 gap-y-2">
+              <a
+                ref={watchRef}
+                href={film.id ? `https://youtu.be/${film.id}` : film.file}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label={`Watch ${film.title}`}
+                onClick={(e) => {
+                  if (e.metaKey || e.ctrlKey) return;
+                  e.preventDefault();
+                  (window as GtagWindow).gtag?.("event", "film_play", { event_category: "engagement", event_label: film.slug, value: 1 });
+                  setPlaying(true);
+                }}
+                className="inline-flex h-12 items-center border-2 border-[#F5F1EA]/60 bg-black/40 px-6 font-body text-base font-semibold transition-colors hover:bg-[#F5F1EA] hover:text-[#14110C]"
+              >
+                Watch it
+              </a>
+              {film.instagram && (
+                <a
+                  href={film.instagram}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  onClick={() => (window as GtagWindow).gtag?.("event", "film_instagram", { event_category: "engagement", event_label: film.slug, value: 1 })}
+                  className="inline-flex h-12 items-center font-body text-base font-semibold underline underline-offset-4 transition-colors hover:text-brand-orange"
+                >
+                  See it on Instagram
+                </a>
+              )}
+            </div>
           </div>
         </>
       )}

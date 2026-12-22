@@ -4,6 +4,8 @@ export interface Film {
   // YouTube id, or null for a film hosted on this site (then set file).
   id: string | null;
   file?: string;
+  // Optional link to the same film on Instagram.
+  instagram?: string;
   // The film is vertical: phones get /home/<slug>-tall.* as the background.
   tall?: boolean;
   slug: string;
@@ -19,11 +21,12 @@ export const HOME_FILMS: Film[] = [
   {
     id: null,
     file: "/films/titos.mp4",
+    instagram: "https://www.instagram.com/echochambermediaco/reel/DhQq-JMoDGr/",
     tall: true,
     slug: "titos",
     title: "Tito's",
     kind: "Spec product ad, 0:29",
-    text: "One bottle and no client. Tito's did not ask for this. Imagine if somebody did.",
+    text: "One bottle. The rest happened in the edit. Tito's did not ask for this. Imagine if somebody did.",
     role: "Shot and edited",
     uploaded: "2026-12-22T12:00:00-08:00",
     duration: "PT29S",
