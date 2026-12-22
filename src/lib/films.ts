@@ -69,14 +69,13 @@ export const HOME_FILMS: Film[] = [
     duration: "PT58S",
   },
   {
-    id: null,
-    file: "/films/hollow-mute.mp4",
+    id: "qOGmWzNv0yw",
     slug: "hollowmute",
     title: "Hollow Mute",
     kind: "Live music video, 0:59",
     text: "Mosh Rattle, live on the patio at Evel Pie in downtown Las Vegas.",
     role: "Shot and edited",
-    uploaded: "2026-12-22T12:00:00-08:00",
+    uploaded: "2026-12-22T14:14:06-08:00",
     duration: "PT59S",
   },
   {
