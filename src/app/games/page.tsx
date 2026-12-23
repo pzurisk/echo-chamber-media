@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Press_Start_2P, VT323 } from "next/font/google";
+import localFont from "next/font/local";
 import { SITE } from "@/lib/site";
 import GamesForm from "./GamesForm";
 import styles from "./games.module.css";
@@ -10,16 +10,16 @@ import TapScene from "./TapScene";
 // Hidden page. Not linked from anywhere, not in sitemap.ts, and noindex below.
 // Do not add it to the nav, footer, homepage or sitemap without Billy saying so.
 
-// Self-hosted by next/font at build time, so no Google Fonts host is added to the CSP.
-const pixel = Press_Start_2P({
+// Font files live in src/fonts, so no Google Fonts host is needed.
+const pixel = localFont({
+  src: "../../fonts/press-start-2p.woff2",
   weight: "400",
-  subsets: ["latin"],
   variable: "--font-pixel",
   display: "swap",
 });
-const term = VT323({
+const term = localFont({
+  src: "../../fonts/vt323.woff2",
   weight: "400",
-  subsets: ["latin"],
   variable: "--font-term",
   display: "swap",
 });

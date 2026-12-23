@@ -1,62 +1,59 @@
 import type { Metadata } from "next";
-import {
-  Archivo_Black,
-  Montserrat,
-  Cormorant_Garamond,
-  Jost,
-  Pinyon_Script,
-  Yellowtail,
-} from "next/font/google";
+import localFont from "next/font/local";
 import "./globals.css";
 import { OG_IMAGE } from "@/lib/site";
 
+// Font files live in src/fonts, not Google Fonts. Vercel builds failed twice on 2026-12-22
+// because the build could not read a Google Fonts reply. All are under the SIL Open Font License.
 // preload is off on purpose: preloading here makes every page fetch every font.
 // Browsers still load the ones a page really uses.
-const archivoBlack = Archivo_Black({
+const archivoBlack = localFont({
+  src: "../fonts/archivo-black.woff2",
   weight: "400",
-  subsets: ["latin"],
   variable: "--font-archivo-black",
   display: "swap",
   preload: false,
 });
 
-const montserrat = Montserrat({
-  subsets: ["latin"],
+const montserrat = localFont({
+  src: "../fonts/montserrat.woff2",
+  weight: "100 900",
   variable: "--font-montserrat",
   display: "swap",
   preload: false,
 });
 
-// Bridal palette faces (homepage, /elopements, music videos). Self-hosted by
-// next/font, so no new CSP host is needed.
-const cormorant = Cormorant_Garamond({
-  weight: ["300", "400", "500", "600"],
-  style: ["normal", "italic"],
-  subsets: ["latin"],
+// Bridal palette faces (/elopements, music videos, blog).
+const cormorant = localFont({
+  src: [
+    { path: "../fonts/cormorant-garamond.woff2", weight: "300 600", style: "normal" },
+    { path: "../fonts/cormorant-garamond-italic.woff2", weight: "300 600", style: "italic" },
+  ],
   variable: "--font-cormorant",
   display: "swap",
   preload: false,
+  adjustFontFallback: "Times New Roman",
 });
 
-const jost = Jost({
-  weight: ["300", "400", "500"],
-  subsets: ["latin"],
+const jost = localFont({
+  src: "../fonts/jost.woff2",
+  weight: "300 500",
   variable: "--font-jost",
   display: "swap",
   preload: false,
 });
 
-const pinyon = Pinyon_Script({
+const pinyon = localFont({
+  src: "../fonts/pinyon-script.woff2",
   weight: "400",
-  subsets: ["latin"],
   variable: "--font-pinyon",
   display: "swap",
   preload: false,
 });
 
-const yellowtail = Yellowtail({
+const yellowtail = localFont({
+  src: "../fonts/yellowtail.woff2",
   weight: "400",
-  subsets: ["latin"],
   variable: "--font-yellowtail",
   display: "swap",
   preload: false,
