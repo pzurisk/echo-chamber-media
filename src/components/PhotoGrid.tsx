@@ -54,6 +54,7 @@ export default function PhotoGrid({ photos }: { photos: Photo[] }) {
                 width={p.w}
                 height={p.h}
                 sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"
+                priority={i === 0}
                 className="h-auto w-full transition-transform duration-700 group-hover:scale-[1.04]"
               />
             </button>

@@ -34,12 +34,22 @@ const securityHeaders = [
 
 const nextConfig = {
   poweredByHeader: false,
+  images: {
+    remotePatterns: [{ protocol: "https", hostname: "i.ytimg.com", pathname: "/vi/**" }],
+    minimumCacheTTL: 2678400,
+  },
   async headers() {
     return [
       {
         source: "/:path*",
         headers: securityHeaders,
       },
+      // Clips and pictures rarely change. Repeat visits use the saved copy for a day,
+      // then refresh in the background.
+      ...["/home/:file*", "/films/:file*", "/images/:file*"].map((source) => ({
+        source,
+        headers: [{ key: "Cache-Control", value: "public, max-age=86400, stale-while-revalidate=2592000" }],
+      })),
     ];
   },
   // The site is weddings/elopements and music videos only (rebuild 2026-09). Old service

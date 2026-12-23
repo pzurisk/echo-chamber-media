@@ -37,6 +37,7 @@ export default function Footer() {
               alt="QR code to follow Echo Chamber Media on Instagram"
               width={1741}
               height={2000}
+              sizes="130px"
               className="h-auto w-[130px]"
             />
           </a>

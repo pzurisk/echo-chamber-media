@@ -29,6 +29,7 @@ export function MusicHero() {
           <PlayCard
             href={FILMS.nakedCity.url}
             src={ytThumb(FILMS.nakedCity.id)}
+            priority
             alt="The Naked City Underground performing in the music video Everything's Alright"
             label="Play The Naked City Underground, Everything's Alright, on YouTube"
             tone="dark"

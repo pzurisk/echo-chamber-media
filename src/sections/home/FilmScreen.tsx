@@ -1,8 +1,7 @@
 "use client";
 
-import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
-import LoopVideo from "./LoopVideo";
+import Backdrop from "./Backdrop";
 import type { Film } from "@/lib/films";
 
 type GtagWindow = Window & { gtag?: (...args: unknown[]) => void };
@@ -10,6 +9,7 @@ type GtagWindow = Window & { gtag?: (...args: unknown[]) => void };
 // One film per screen. "Watch it" plays the film in place. Without JavaScript it opens YouTube or the video file.
 export default function FilmScreen({ film }: { film: Film }) {
   const [playing, setPlaying] = useState(false);
+  const sectionRef = useRef<HTMLElement>(null);
   const closeRef = useRef<HTMLButtonElement>(null);
   const watchRef = useRef<HTMLAnchorElement>(null);
   const wasPlaying = useRef(false);
@@ -17,6 +17,7 @@ export default function FilmScreen({ film }: { film: Film }) {
   useEffect(() => {
     if (playing) {
       wasPlaying.current = true;
+      sectionRef.current?.scrollIntoView({ block: "start" });
       closeRef.current?.focus({ preventScroll: true });
       const onKey = (e: KeyboardEvent) => e.key === "Escape" && setPlaying(false);
       window.addEventListener("keydown", onKey);
@@ -26,7 +27,7 @@ export default function FilmScreen({ film }: { film: Film }) {
   }, [playing]);
 
   return (
-    <section aria-label={film.title} className="relative flex h-screen min-h-[560px] items-end overflow-hidden bg-black supports-[height:100svh]:h-[100svh]">
+    <section ref={sectionRef} aria-label={film.title} className="relative flex min-h-screen items-end overflow-hidden bg-black pt-20 supports-[height:100svh]:min-h-[100svh]">
       {playing ? (
         <div className="absolute inset-0 flex flex-col bg-black pt-[72px]">
           {film.id ? (
@@ -46,16 +47,13 @@ export default function FilmScreen({ film }: { film: Film }) {
         </div>
       ) : (
         <>
-          <Image src={`/home/${film.slug}.jpg`} alt="" fill sizes="100vw" className={`object-cover ${film.tall ? "max-md:hidden" : ""}`} />
-          {film.tall && <Image src={`/home/${film.slug}-tall.jpg`} alt="" fill sizes="100vw" className="object-cover md:hidden" />}
-          <LoopVideo src={`/home/${film.slug}.mp4`} tallSrc={film.tall ? `/home/${film.slug}-tall.mp4` : undefined} className="absolute inset-0 h-full w-full object-cover" />
-          <div aria-hidden="true" className="absolute inset-0 bg-gradient-to-b from-transparent from-35% to-black/85" />
-          <div className="relative w-full px-4 pb-10 md:px-[4vw] md:pb-[7vh]">
+          <Backdrop slug={film.slug} />
+          <div className="relative w-full px-4 pb-10 md:px-[4vw] md:pb-[7vh] short:pb-5">
             <p className="font-body text-base font-semibold">{film.kind}</p>
-            <h2 className="mt-2 text-balance font-heading text-[clamp(40px,8vw,124px)] leading-[1.02]">{film.title}</h2>
-            <p className="mt-4 max-w-[52ch] font-body text-[17px] leading-[1.6] md:text-xl">{film.text}</p>
+            <h2 className="mt-2 text-balance font-heading text-[clamp(36px,min(8vw,15vh),124px)] leading-[1.02]">{film.title}</h2>
+            <p className="mt-4 max-w-[52ch] short:mt-2 short:max-w-[80ch] short:text-base font-body text-[17px] leading-[1.6] md:text-xl">{film.text}</p>
             <p className="mt-2.5 font-body text-[17px] font-semibold text-brand-orange">{film.role}</p>
-            <div className="mt-6 flex flex-wrap items-center gap-x-6 gap-y-2">
+            <div className="mt-6 short:mt-3 flex flex-wrap items-center gap-x-6 gap-y-2">
               <a
                 ref={watchRef}
                 href={film.id ? `https://youtu.be/${film.id}` : film.file}

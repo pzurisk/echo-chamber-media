@@ -19,6 +19,8 @@ interface PlayCardProps {
   className?: string;
   objectPosition?: string;
   youtubeId?: string;
+  // Set on the first card of a page so its picture loads right away.
+  priority?: boolean;
   sizes?: string;
 }
 
@@ -39,6 +41,7 @@ export default function PlayCard({
   className = "",
   objectPosition = "center",
   youtubeId,
+  priority = false,
   sizes = "(min-width: 1312px) 1312px, 100vw",
 }: PlayCardProps) {
   const [playing, setPlaying] = useState(false);
@@ -77,11 +80,7 @@ export default function PlayCard({
       }
       className={`group relative block overflow-hidden rounded-lg ${className}`}
     >
-      {src.startsWith("/") ? (
-        <Image src={src} alt={alt} fill sizes={sizes} className={imgClass} style={{ objectPosition }} />
-      ) : (
-        <img src={src} alt={alt} loading="lazy" decoding="async" className={imgClass} style={{ objectPosition }} />
-      )}
+      <Image src={src} alt={alt} fill sizes={sizes} priority={priority} className={imgClass} style={{ objectPosition }} />
       <span
         className={`absolute left-1/2 top-1/2 flex -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full ${circle} ${s.circle} transition-transform duration-300 group-hover:scale-105`}
       >

@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import Contact from "@/sections/Contact";
+import Backdrop from "@/sections/home/Backdrop";
 import FilmScreen from "@/sections/home/FilmScreen";
 import LoopVideo from "@/sections/home/LoopVideo";
 import { HOME_FILMS } from "@/lib/films";
@@ -74,8 +75,8 @@ const foot = "py-1.5 underline-offset-4 hover:text-brand-orange hover:underline"
 export default function Home() {
   return (
     <div className="overflow-x-clip bg-[#121110] font-body text-[#F5F1EA]">
-      <header className="fixed inset-x-0 top-0 z-50 flex items-center gap-3 bg-gradient-to-b from-black/75 to-transparent px-4 py-3 md:gap-7 md:px-[4vw]">
-        <Link href="/" className="mr-auto whitespace-nowrap font-heading text-[15px] md:text-[17px]">
+      <header className="fixed inset-x-0 top-0 z-50 flex items-center gap-2 bg-gradient-to-b from-black/75 to-transparent px-4 py-3 min-[360px]:gap-3 md:gap-7 md:px-[4vw]">
+        <Link href="/" className="mr-auto whitespace-nowrap font-heading text-[13px] min-[360px]:text-[15px] md:text-[17px]">
           Echo Chamber Media
         </Link>
         <nav aria-label="Main" className="hidden gap-7 text-[15px] font-semibold md:flex">
@@ -83,18 +84,16 @@ export default function Home() {
           <a href="#hire" className="py-2.5 hover:text-brand-orange">What I make</a>
           <a href="#about" className="py-2.5 hover:text-brand-orange">About</a>
         </nav>
-        <a href="#contact" className="inline-flex h-11 items-center whitespace-nowrap bg-brand-orange px-4 text-[15px] font-semibold text-[#14110C] transition-colors hover:bg-brand-orange-hover md:h-12 md:px-6 md:text-base">
+        <a href="#contact" className="inline-flex h-11 items-center whitespace-nowrap bg-brand-orange px-3 text-sm font-semibold min-[360px]:px-4 min-[360px]:text-[15px] text-[#14110C] transition-colors hover:bg-brand-orange-hover md:h-12 md:px-6 md:text-base">
           Start a project
         </a>
       </header>
 
       <main>
-        <section className="relative flex h-screen min-h-[560px] items-end overflow-hidden bg-black supports-[height:100svh]:h-[100svh]">
-          <Image src="/home/reel.jpg" alt="" fill priority sizes="100vw" className="object-cover" />
-          <LoopVideo src="/home/reel.mp4" className="absolute inset-0 h-full w-full object-cover" />
-          <div aria-hidden="true" className="absolute inset-0 bg-gradient-to-b from-transparent from-35% to-black/85" />
+        <section className="relative flex min-h-screen items-end overflow-hidden bg-black pt-20 supports-[height:100svh]:min-h-[100svh]">
+          <Backdrop slug="reel" priority />
           <div className="relative w-full px-4 pb-10 md:px-[4vw] md:pb-[7vh]">
-            <h1 className="max-w-[12ch] text-balance font-heading text-[clamp(42px,7.4vw,112px)] leading-[1.02]">
+            <h1 className="max-w-[12ch] text-balance font-heading text-[clamp(38px,min(7.4vw,15vh),112px)] leading-[1.02]">
               I make ads, films and music videos.
             </h1>
             <p className="mt-4 max-w-[52ch] text-[17px] leading-[1.6] md:text-xl">
@@ -114,7 +113,7 @@ export default function Home() {
             <div className="grid items-center gap-7 md:grid-cols-2 md:gap-[5vw]">
               <div className="relative aspect-video overflow-hidden">
                 <Image src="/home/interviews.jpg" alt="An interview filmed in an office with window light across the wall" fill sizes="(min-width: 768px) 50vw, 100vw" className="object-cover" />
-                <LoopVideo src="/home/interviews.mp4" className="absolute inset-0 h-full w-full object-cover" />
+                <LoopVideo src="/home/interviews.mp4" tallSrc="/home/interviews-tall.mp4" className="absolute inset-0 h-full w-full object-cover" />
               </div>
               <div>
                 <h2 className={h2}>Your business, shot like a film.</h2>

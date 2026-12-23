@@ -3,7 +3,6 @@ import {
   Archivo_Black,
   Montserrat,
   Cormorant_Garamond,
-  Instrument_Sans,
   Jost,
   Pinyon_Script,
   Yellowtail,
@@ -11,17 +10,21 @@ import {
 import "./globals.css";
 import { OG_IMAGE } from "@/lib/site";
 
+// preload is off on purpose: preloading here makes every page fetch every font.
+// Browsers still load the ones a page really uses.
 const archivoBlack = Archivo_Black({
   weight: "400",
   subsets: ["latin"],
   variable: "--font-archivo-black",
   display: "swap",
+  preload: false,
 });
 
 const montserrat = Montserrat({
   subsets: ["latin"],
   variable: "--font-montserrat",
   display: "swap",
+  preload: false,
 });
 
 // Bridal palette faces (homepage, /elopements, music videos). Self-hosted by
@@ -32,6 +35,7 @@ const cormorant = Cormorant_Garamond({
   subsets: ["latin"],
   variable: "--font-cormorant",
   display: "swap",
+  preload: false,
 });
 
 const jost = Jost({
@@ -39,13 +43,7 @@ const jost = Jost({
   subsets: ["latin"],
   variable: "--font-jost",
   display: "swap",
-});
-
-const instrumentSans = Instrument_Sans({
-  weight: ["400", "500", "600"],
-  subsets: ["latin"],
-  variable: "--font-instrument",
-  display: "swap",
+  preload: false,
 });
 
 const pinyon = Pinyon_Script({
@@ -53,6 +51,7 @@ const pinyon = Pinyon_Script({
   subsets: ["latin"],
   variable: "--font-pinyon",
   display: "swap",
+  preload: false,
 });
 
 const yellowtail = Yellowtail({
@@ -60,6 +59,7 @@ const yellowtail = Yellowtail({
   subsets: ["latin"],
   variable: "--font-yellowtail",
   display: "swap",
+  preload: false,
 });
 
 export const metadata: Metadata = {
@@ -206,7 +206,7 @@ export default function RootLayout({
         )}
       </head>
       <body
-        className={`${archivoBlack.variable} ${montserrat.variable} ${cormorant.variable} ${instrumentSans.variable} ${jost.variable} ${pinyon.variable} ${yellowtail.variable} font-body antialiased bg-brand-black text-brand-off-white`}
+        className={`${archivoBlack.variable} ${montserrat.variable} ${cormorant.variable} ${jost.variable} ${pinyon.variable} ${yellowtail.variable} font-body antialiased bg-brand-black text-brand-off-white`}
       >
         {children}
       </body>
